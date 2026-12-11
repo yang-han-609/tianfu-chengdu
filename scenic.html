@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>成都景点 - 天府成都旅游网</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/scenic.css">
+  <link rel="stylesheet" href="css/user.css">
+</head>
+<body>
+  <div class="top-ad">
+    <span>🌼 成都欢迎您 | 2026成都国际马拉松火热报名中</span>
+    <button class="close-btn">&times;</button>
+  </div>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <img src="public/images/logo/logo.png" alt="天府成都" class="logo-icon">
+        <div class="logo-text">天府成都</div>
+      </a>
+      
+      <div class="nav-links">
+        <a href="index.html">首页</a>
+        <a href="scenic.html" class="active">景点</a>
+        <a href="food.html">美食</a>
+        <a href="culture.html">文化</a>
+        <a href="about.html">关于成都</a>
+        <a href="contact.html">联系我们</a>
+      </div>
+      
+      <div class="nav-right">
+        <div class="search-box">
+          <div class="search-wrapper">
+            <input type="text" id="global-search" placeholder="搜索景点或地址...">
+            <button id="global-search-btn">🔍</button>
+          </div>
+        </div>
+        
+        <div id="user-area"></div>
+        
+        <button class="menu-toggle">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="subnavbar">
+    <div class="subnav-container">
+      <a href="javascript:void(0)" class="subnav-item active" data-category="all">全部景点</a>
+      <a href="javascript:void(0)" class="subnav-item" data-category="ancient">历史古迹</a>
+      <a href="javascript:void(0)" class="subnav-item" data-category="nature">自然风光</a>
+      <a href="javascript:void(0)" class="subnav-item" data-category="modern">现代地标</a>
+      <a href="javascript:void(0)" class="subnav-item" data-category="theme">主题乐园</a>
+    </div>
+  </div>
+
+  <div class="scenic-page">
+    <div class="page-header">
+      <h1>成都景点</h1>
+      <p>探索成都的自然美景与人文古迹</p>
+    </div>
+
+    <div id="recommend-bar"></div>
+
+    <div class="slide-menu">
+      <div class="menu-wrapper">
+        <div class="menu-items">
+          <button class="active" data-category="all">🏠 全部</button>
+          <button data-category="ancient">🏯 古迹</button>
+          <button data-category="nature">🌲 自然</button>
+          <button data-category="modern">🏙️ 现代</button>
+          <button data-category="theme">🎡 乐园</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <button class="active" data-category="all">全部</button>
+      <button data-category="ancient">历史古迹</button>
+      <button data-category="nature">自然风光</button>
+      <button data-category="modern">现代地标</button>
+      <button data-category="theme">主题乐园</button>
+    </div>
+
+    <div class="scenic-grid" id="scenic-grid"></div>
+  </div>
+
+  <!-- 景点详情弹窗 -->
+  <div class="image-modal" style="display: none;" id="scenic-modal">
+    <div class="modal-content">
+      <button class="close-btn" id="sm-close">&times;</button>
+      <div class="modal-image">
+        <img src="" alt="景点详情" id="sm-image">
+      </div>
+      <div class="modal-body">
+        <h2 id="sm-title"></h2>
+        <div class="location" id="sm-location"></div>
+        <div class="scenic-meta" id="sm-meta"></div>
+        <p id="sm-desc"></p>
+        <div class="scenic-modal-actions">
+          <button class="tf-btn tf-btn-gold tf-btn-small" id="sm-reserve">📅 预约门票</button>
+          <button class="interact-btn like-btn" id="sm-like">❤️ <span class="ib-count">0</span></button>
+          <button class="interact-btn" id="sm-fav">⭐ <span class="ib-count">0</span></button>
+        </div>
+        <div id="sm-comments"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-section">
+        <h3>关于我们</h3>
+        <p>成都旅游官方网站，为您提供最全面的成都旅游信息。</p>
+      </div>
+      
+      <div class="footer-section">
+        <h3>快速链接</h3>
+        <ul>
+          <li><a href="index.html">首页</a></li>
+          <li><a href="scenic.html">景点</a></li>
+          <li><a href="food.html">美食</a></li>
+          <li><a href="culture.html">文化</a></li>
+          <li><a href="about.html">关于成都</a></li>
+          <li><a href="contact.html">联系我们</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h3>联系方式</h3>
+        <ul class="contact-info">
+          <li>📞 400-000-0000</li>
+          <li>📧 service@chengdu.com</li>
+          <li>📍 成都市锦江区春熙路</li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h3>关注我们</h3>
+        <div class="social-links">
+          <a href="#" title="微信">💬</a>
+          <a href="#" title="微博">📱</a>
+          <a href="#" title="抖音">🎵</a>
+          <a href="#" title="小红书">📕</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      © 2026 天府成都旅游网 版权所有 | 蜀ICP备12345678号
+    </div>
+  </footer>
+
+  <button class="back-to-top">↑</button>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/gesture.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var H = window.tfHelpers;
+      var grid = document.getElementById('scenic-grid');
+      var allScenic = [];
+      var current = null;
+
+      App.initRecommendBar('#recommend-bar');
+
+      var CATEGORY_NAMES = { ancient: '历史古迹', nature: '自然风光', modern: '现代地标', theme: '主题乐园' };
+
+      // 从后端加载景点数据（景点管理后台修改后前台实时生效）
+      API.get('/scenic').then(function (list) {
+        allScenic = list;
+        renderCards('all');
+        // 推荐位直达：?id=xxx → 滚动定位并高亮对应卡片
+        var targetId = new URLSearchParams(window.location.search).get('id');
+        if (targetId) {
+          var card = grid.querySelector('.flip-card-container[data-id="' + targetId + '"]');
+          if (card) {
+            card.classList.add('rec-target');
+            setTimeout(function () { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 300);
+          }
+        }
+      }).catch(function (err) {
+        grid.innerHTML = '<div class="tf-empty">景点数据加载失败：' + H.esc(err.message) + '，请确认服务器已启动</div>';
+      });
+
+      function renderCards(category) {
+        var list = category === 'all' ? allScenic : allScenic.filter(function (s) { return s.category === category; });
+        if (!list.length) { grid.innerHTML = '<div class="tf-empty">该分类下暂无景点</div>'; return; }
+        grid.innerHTML = list.map(function (s) {
+          return `<div class="flip-card-container" data-category="${H.esc(s.category)}" data-id="${s.id}">
+            <div class="flip-card">
+              <div class="flip-card-front">
+                <img src="${H.esc(s.image)}" alt="${H.esc(s.name)}" onerror="this.src='public/images/scenic/jinli.jpg'">
+                <div class="card-info">
+                  <h3>${H.esc(s.name)}</h3>
+                  <p>${H.esc((s.description || '').slice(0, 24))}…</p>
+                </div>
+              </div>
+              <div class="flip-card-back">
+                <h3>${H.esc(s.name)}</h3>
+                <p>${H.esc(s.description || '')}</p>
+                <div class="location">📍 ${H.esc(s.address || '')}</div>
+                <div class="scenic-price-tag">${s.price > 0 ? '门票 ¥' + s.price + '/人' : '免费开放'}</div>
+                <div class="hint">点击查看详情</div>
+              </div>
+            </div>
+          </div>`;
+        }).join('');
+
+        // 卡片点击 → 打开详情弹窗
+        grid.querySelectorAll('.flip-card-container').forEach(function (card) {
+          card.addEventListener('click', function () {
+            var s = allScenic.find(function (x) { return String(x.id) === card.dataset.id; });
+            if (s) openModal(s);
+          });
+        });
+        currentCategory = category;
+      }
+
+      // 过滤逻辑（三组按钮联动）
+      var currentCategory = 'all';
+      function applyScenicCategory(category) {
+        document.querySelectorAll('.slide-menu button, .filter-bar button, .subnavbar .subnav-item[data-category]').forEach(function (btn) {
+          btn.classList.remove('active');
+        });
+        document.querySelectorAll('.slide-menu button[data-category="' + category + '"], .filter-bar button[data-category="' + category + '"], .subnavbar .subnav-item[data-category="' + category + '"]').forEach(function (btn) {
+          btn.classList.add('active');
+        });
+        renderCards(category);
+        var target = document.querySelector('.scenic-grid');
+        if (target) {
+          var rect = target.getBoundingClientRect();
+          window.scrollTo({ top: rect.top + window.pageYOffset - 100, behavior: 'smooth' });
+        }
+      }
+
+      document.querySelectorAll('.subnavbar .subnav-item[data-category], .slide-menu button[data-category], .filter-bar button[data-category]').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          if (e.preventDefault) e.preventDefault();
+          if (btn.dataset.category) applyScenicCategory(btn.dataset.category);
+        });
+      });
+
+      // 详情弹窗
+      function openModal(s) {
+        current = s;
+        document.getElementById('sm-image').src = s.image;
+        document.getElementById('sm-title').textContent = s.name;
+        document.getElementById('sm-location').textContent = '📍 ' + (s.address || '');
+        document.getElementById('sm-desc').textContent = s.description || '';
+        document.getElementById('sm-meta').innerHTML =
+          `<span>🏷️ ${H.esc(CATEGORY_NAMES[s.category] || s.category)}</span>` +
+          `<span>🎫 ${s.price > 0 ? '¥' + s.price + '/人' : '免费'}</span>` +
+          `<span>⭐ ${s.rating || '—'}</span>` +
+          `<span>🕐 ${H.esc(s.openTime || '')}</span>`;
+
+        // 预约按钮
+        document.getElementById('sm-reserve').onclick = function () {
+          App.openReserveModal({
+            type: 'scenic', targetId: s.id, targetName: s.name,
+            price: s.price, openTime: s.openTime
+          });
+        };
+
+        // 点赞/收藏按钮（带状态）
+        var likeBtn = document.getElementById('sm-like');
+        var favBtn = document.getElementById('sm-fav');
+        bindSmInteraction(likeBtn, { type: 'like', targetType: 'scenic', targetId: s.id, targetName: s.name });
+        bindSmInteraction(favBtn, { type: 'favorite', targetType: 'scenic', targetId: s.id, targetName: s.name });
+
+        // 评论区
+        document.getElementById('sm-comments').innerHTML = '';
+        App.initComments(document.getElementById('sm-comments'), { targetType: 'scenic', targetId: s.id });
+
+        document.getElementById('scenic-modal').style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+      }
+
+      function bindSmInteraction(btn, opts) {
+        // 每次打开新景点：先清除上一个景点的选中状态与数字，避免残留
+        btn.classList.remove('active');
+        var countEl = btn.querySelector('.ib-count');
+        if (countEl) countEl.textContent = '0';
+        // 用 onclick 覆盖式绑定，防止多次打开弹窗导致事件叠加（叠加会让一次点击同时操作多个景点）
+        btn.onclick = function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          if (!API.requireLogin()) return;
+          API.post('/interactions/toggle', { type: opts.type, targetType: opts.targetType, targetId: opts.targetId, targetName: opts.targetName })
+            .then(function (data) {
+              btn.classList.toggle('active', data.active);
+              var c = btn.querySelector('.ib-count');
+              if (c) c.textContent = data.count;
+              toast(data.active ? (opts.type === 'like' ? '已点赞 ❤️' : '已收藏 ⭐') : (opts.type === 'like' ? '已取消点赞' : '已取消收藏'), 'success');
+            })
+            .catch(function (err) { toast(err.message, 'error'); });
+        };
+        // 初始化当前景点的选中状态与全局计数
+        if (API.isLoggedIn()) {
+          API.get('/interactions/status?type=' + opts.type + '&targetType=' + opts.targetType + '&targetId=' + opts.targetId)
+            .then(function (d) {
+              if (d.active) btn.classList.add('active');
+              var c = btn.querySelector('.ib-count');
+              if (c && typeof d.count === 'number') c.textContent = d.count;
+            })
+            .catch(function () {});
+        }
+      }
+
+      document.getElementById('sm-close').addEventListener('click', closeModal);
+      document.getElementById('scenic-modal').addEventListener('click', function (e) {
+        if (e.target === this) closeModal();
+      });
+      function closeModal() {
+        document.getElementById('scenic-modal').style.display = 'none';
+        document.body.style.overflow = '';
+      }
+    });
+  </script>
+</body>
+</html>

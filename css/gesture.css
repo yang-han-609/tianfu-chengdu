@@ -1,0 +1,261 @@
+/* ============================================================
+   手势控制系统样式
+   ============================================================ */
+
+/* 摄像头控制按钮（右下角悬浮按钮 */
+.gesture-control-btn {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 9998;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #d4a844 0%, #b88826 100%);
+  color: white;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(212, 168, 68, 0.45);
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gesture-control-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 8px 28px rgba(212, 168, 68, 0.6);
+}
+
+.gesture-control-btn.active {
+  background: linear-gradient(135deg, #ff6b6b 0%, #c94d4d 100%);
+  box-shadow: 0 6px 20px rgba(255, 107, 107, 0.45);
+  animation: pulse-red 1.8s ease-in-out infinite;
+}
+
+@keyframes pulse-red {
+  0%, 100% { box-shadow: 0 6px 20px rgba(255, 107, 107, 0.45); }
+  50% { box-shadow: 0 6px 32px rgba(255, 107, 107, 0.75); }
+}
+
+/* 摄像头预览窗口 */
+.camera-preview {
+  position: fixed;
+  right: 24px;
+  bottom: 96px;
+  width: 260px;
+  background: rgba(13, 31, 21);
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  z-index: 9997;
+  overflow: hidden;
+  border: 2px solid rgba(212, 168, 68, 0.6);
+  transform: translateX(120%);
+  opacity: 0;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.camera-preview.show {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.camera-preview video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #000;
+  transform: scaleX(-1); /* 镜像翻转，照镜子效果 */
+}
+
+.camera-preview canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transform: scaleX(-1);
+}
+
+/* 摄像头信息面板 */
+.camera-info {
+  padding: 10px 14px;
+  color: white;
+  font-size: 12px;
+  border-top: 1px solid rgba(212, 168, 68, 0.3);
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.camera-info .gesture-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 500;
+  color: #d4a844;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+
+.camera-info .status-text {
+  color: rgba(255, 255, 255, 0.55);
+  margin-top: 4px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* 虚拟光标（红色小点跟踪食指） */
+.virtual-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(212, 168, 68, 0.25);
+  border: 2px solid #d4a844;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.25s ease,
+              background 0.2s ease,
+              border-color 0.2s ease,
+              width 0.15s ease,
+              height 0.15s ease;
+  box-shadow: 0 0 16px rgba(212, 168, 68, 0.55);
+}
+
+.virtual-cursor.visible {
+  opacity: 1;
+}
+
+.virtual-cursor::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d4a844;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 8px #d4a844;
+}
+
+.virtual-cursor.clicking {
+  width: 16px;
+  height: 16px;
+  background: rgba(255, 80, 80, 0.45);
+  border-color: #ff5050;
+  animation: click-pulse 0.2s ease-out;
+}
+
+.virtual-cursor.clicking::after {
+  background: #ff5050;
+  box-shadow: 0 0 12px #ff5050;
+}
+
+@keyframes click-pulse {
+  0% { transform: translate(-50%, -50%) scale(0.6); }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+/* 悬停元素高亮 */
+.hover-highlight {
+  outline: 3px solid #d4a844 !important;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* 加载提示 */
+.gesture-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.75);
+  color: white;
+  font-size: 13px;
+  gap: 8px;
+}
+
+.gesture-loading .spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid rgba(212, 168, 68, 0.2);
+  border-top-color: #d4a844;
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* 手势图例说明 */
+.gesture-guide {
+  position: fixed;
+  right: 300px;
+  bottom: 96px;
+  background: rgba(13, 31, 21);
+  color: white;
+  padding: 16px 20px;
+  border-radius: 12px;
+  font-size: 12px;
+  z-index: 9996;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
+  min-width: 220px;
+  border: 2px solid rgba(212, 168, 68, 0.5);
+  transform: translateX(120%);
+  opacity: 0;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.4s ease;
+}
+
+.gesture-guide.show {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.gesture-guide h4 {
+  color: #d4a844;
+  font-size: 13px;
+  margin: 0 0 10px;
+  font-weight: 600;
+}
+
+.gesture-guide ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gesture-guide li {
+  color: rgba(255, 255, 255, 0.85);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.gesture-guide li::before {
+  content: '';
+  display: inline-block;
+  width: 12px;
+  text-align: center;
+}
+
+.gesture-guide li .emoji {
+  font-size: 14px;
+  margin-right: 6px;
+}

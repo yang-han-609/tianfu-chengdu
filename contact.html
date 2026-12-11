@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>联系我们 - 天府成都旅游网</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/contact.css">
+  <link rel="stylesheet" href="css/user.css">
+  <script type="text/javascript">
+    window._AMapSecurityConfig = {
+      securityJsCode: "58264875e9227468b78c8bee66e2576a",
+    };
+  </script>
+  <script src="https://webapi.amap.com/loader.js"></script>
+</head>
+<body>
+  <div class="top-ad">
+    <span>🌼 成都欢迎您 | 2026成都国际马拉松火热报名中</span>
+    <button class="close-btn">&times;</button>
+  </div>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <img src="public/images/logo/logo.png" alt="天府成都" class="logo-icon">
+        <div class="logo-text">天府成都</div>
+      </a>
+      
+      <div class="nav-links">
+        <a href="index.html">首页</a>
+        <a href="scenic.html">景点</a>
+        <a href="food.html">美食</a>
+        <a href="culture.html">文化</a>
+        <a href="about.html">关于成都</a>
+        <a href="contact.html" class="active">联系我们</a>
+      </div>
+      
+      <div class="nav-right">
+        <div class="search-box">
+          <div class="search-wrapper">
+            <input type="text" id="global-search" placeholder="搜索景点或地址...">
+            <button id="global-search-btn">🔍</button>
+          </div>
+        </div>
+        
+        <div id="user-area"></div>
+        
+        <button class="menu-toggle">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="contact-page">
+    <div class="page-hero">
+      <h1>联系我们</h1>
+      <p>如有任何问题或建议，欢迎随时与我们联系</p>
+    </div>
+
+    <div class="contact-content">
+      <div class="contact-section">
+        <div class="contact-info">
+          <h2>联系方式</h2>
+          
+          <div class="info-item">
+            <div class="icon">📞</div>
+            <div class="content">
+              <h3>客服热线</h3>
+              <p>400-000-0000</p>
+              <p>7×24小时服务</p>
+            </div>
+          </div>
+          
+          <div class="info-item">
+            <div class="icon">📧</div>
+            <div class="content">
+              <h3>电子邮箱</h3>
+              <p>service@chengdu.com</p>
+              <p>business@chengdu.com（商务合作）</p>
+            </div>
+          </div>
+          
+          <div class="info-item">
+            <div class="icon">📍</div>
+            <div class="content">
+              <h3>办公地址</h3>
+              <p>成都市锦江区春熙路88号</p>
+              <p>天府广场国际中心A座28层</p>
+            </div>
+          </div>
+          
+          <div class="working-hours">
+            <h3>工作时间</h3>
+            <ul>
+              <li>周一至周五：9:00 - 18:00</li>
+              <li>周六至周日：10:00 - 17:00</li>
+              <li>节假日：10:00 - 16:00</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="contact-form">
+          <h2>留言反馈</h2>
+          <form id="contact-form">
+            <div class="form-group">
+              <label for="name">姓名 *</label>
+              <input type="text" id="name" data-validate="name" placeholder="请输入您的姓名">
+              <div class="error-message"></div>
+            </div>
+            
+            <div class="form-group">
+              <label for="phone">手机号 *</label>
+              <input type="tel" id="phone" data-validate="phone" placeholder="请输入您的手机号">
+              <div class="error-message"></div>
+            </div>
+            
+            <div class="form-group">
+              <label for="email">邮箱</label>
+              <input type="email" id="email" data-validate="email" placeholder="请输入您的邮箱">
+              <div class="error-message"></div>
+            </div>
+            
+            <div class="form-group message-group">
+              <label for="message">留言内容 *</label>
+              <textarea id="message" data-validate="message" maxlength="500" placeholder="请输入您的留言内容（至少10个字符）"></textarea>
+              <span class="char-counter">0/500</span>
+              <div class="error-message"></div>
+            </div>
+            
+            <button type="submit" class="submit-btn">提交留言</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="map-section">
+        <div class="map-container">
+          <div id="amap-container"></div>
+          <div class="map-info-panel">
+            <div class="map-info-icon">📍</div>
+            <div>
+              <h4>成都旅游服务中心</h4>
+              <p>成都市锦江区春熙路88号</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-section">
+        <h2>常见问题</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <div class="faq-header">
+              <h3>如何预订景点门票？</h3>
+              <span class="arrow">▼</span>
+            </div>
+            <div class="faq-content">
+              <p>您可以通过我们的网站或APP直接预订景点门票。选择您想去的景点，点击预订按钮，按照提示完成支付即可。预订成功后，您将收到确认短信或邮件。</p>
+            </div>
+          </div>
+          
+          <div class="faq-item">
+            <div class="faq-header">
+              <h3>门票可以退款吗？</h3>
+              <span class="arrow">▼</span>
+            </div>
+            <div class="faq-content">
+              <p>一般情况下，门票在使用前24小时可以申请全额退款。部分特殊活动门票可能不支持退款，请在预订时查看具体的退款政策。</p>
+            </div>
+          </div>
+          
+          <div class="faq-item">
+            <div class="faq-header">
+              <h3>如何获取旅游攻略？</h3>
+              <span class="arrow">▼</span>
+            </div>
+            <div class="faq-content">
+              <p>您可以在网站的"旅游攻略"栏目查看各种旅游线路和攻略推荐。我们也提供定制化的旅游规划服务，如有需要可以联系客服咨询。</p>
+            </div>
+          </div>
+          
+          <div class="faq-item">
+            <div class="faq-header">
+              <h3>有旅游团可以报名吗？</h3>
+              <span class="arrow">▼</span>
+            </div>
+            <div class="faq-content">
+              <p>是的，我们提供多种旅游团产品，包括一日游、多日游等。您可以在网站上查看具体的旅游团线路和价格，在线报名即可。</p>
+            </div>
+          </div>
+          
+          <div class="faq-item">
+            <div class="faq-header">
+              <h3>如何成为合作商户？</h3>
+              <span class="arrow">▼</span>
+            </div>
+            <div class="faq-content">
+              <p>如果您是景点、餐厅、酒店等旅游相关商户，欢迎与我们合作。请发送邮件至 business@chengdu.com，我们会有专人与您联系。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-section">
+        <h3>关于我们</h3>
+        <p>成都旅游官方网站，为您提供最全面的成都旅游信息。</p>
+      </div>
+      
+      <div class="footer-section">
+        <h3>快速链接</h3>
+        <ul>
+          <li><a href="index.html">首页</a></li>
+          <li><a href="scenic.html">景点</a></li>
+          <li><a href="food.html">美食</a></li>
+          <li><a href="culture.html">文化</a></li>
+          <li><a href="about.html">关于成都</a></li>
+          <li><a href="contact.html">联系我们</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h3>联系方式</h3>
+        <ul class="foot-contact-info">
+          <li>📞 400-000-0000</li>
+          <li>📧 service@chengdu.com</li>
+          <li>📍 成都市锦江区春熙路</li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h3>关注我们</h3>
+        <div class="social-links">
+          <a href="#" title="微信">💬</a>
+          <a href="#" title="微博">📱</a>
+          <a href="#" title="抖音">🎵</a>
+          <a href="#" title="小红书">📕</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      © 2026 天府成都旅游网 版权所有 | 蜀ICP备12345678号
+    </div>
+  </footer>
+
+  <button class="back-to-top">↑</button>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/gesture.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      initFormValidation('#contact-form');
+
+      const messageTextarea = document.getElementById('message');
+      const charCounter = document.querySelector('.char-counter');
+      const errorMessage = document.querySelector('.message-group .error-message');
+
+      function updateCharCount() {
+        const count = messageTextarea.value.length;
+        charCounter.textContent = count + '/500';
+
+        charCounter.classList.remove('warning', 'error');
+
+        if (count >= 500) {
+          charCounter.classList.add('error');
+          if (errorMessage) {
+            errorMessage.textContent = '留言内容不能超过500字';
+          }
+        } else if (count >= 450) {
+          charCounter.classList.add('warning');
+          if (errorMessage) {
+            errorMessage.textContent = '';
+          }
+        } else {
+          if (errorMessage) {
+            errorMessage.textContent = '';
+          }
+        }
+      }
+
+      if (messageTextarea && charCounter) {
+        messageTextarea.addEventListener('input', updateCharCount);
+        messageTextarea.addEventListener('compositionend', updateCharCount);
+      }
+
+      // Map initialization with geocoding support
+      var mapInstance = null;
+      var geocoderInstance = null;
+      var currentMarker = null;
+      var currentInfoWindow = null;
+
+      function getSearchKeyword() {
+        // Try URL parameter first
+        var params = new URLSearchParams(window.location.search);
+        var q = params.get('q');
+        if (q && q.trim()) return q.trim();
+        // Fall back to sessionStorage
+        try {
+          var stored = sessionStorage.getItem('globalSearchKeyword');
+          if (stored) return stored.trim();
+        } catch (e) {}
+        return null;
+      }
+
+      function clearSearchKeyword() {
+        try { sessionStorage.removeItem('globalSearchKeyword'); } catch (e) {}
+        // Clear URL param without reload
+        if (window.history && window.history.replaceState) {
+          var url = new URL(window.location.href);
+          url.searchParams.delete('q');
+          window.history.replaceState({}, '', url.toString());
+        }
+      }
+
+      function scrollToMap() {
+        var mapSection = document.querySelector('.map-section');
+        if (mapSection) {
+          var offset = mapSection.getBoundingClientRect().top + window.pageYOffset - 80;
+          window.scrollTo({ top: offset, behavior: 'smooth' });
+        }
+      }
+
+      function updateInfoPanel(title, addr, isDefault) {
+        var panel = document.querySelector('.map-info-panel');
+        if (!panel) return;
+        var titleEl = panel.querySelector('h4');
+        var addrEl = panel.querySelector('p');
+        if (isDefault) {
+          titleEl.textContent = '成都旅游服务中心';
+          addrEl.textContent = '成都市锦江区春熙路88号';
+        } else {
+          titleEl.textContent = title || '搜索结果';
+          addrEl.textContent = addr || '成都市';
+        }
+      }
+
+      function initMap(searchKeyword) {
+        if (typeof AMapLoader === 'undefined') return;
+        AMapLoader.load({
+          key: "9beb79d3301dfa8de987e973bc3238b8",
+          version: "2.0",
+          plugins: ['AMap.ToolBar', 'AMap.Scale', 'AMap.Geocoder']
+        }).then(function(AMap) {
+          var center = [104.0815, 30.6567];
+          var zoom = 15;
+          var markerTitle = '成都旅游服务中心';
+          var markerAddress = '成都市锦江区春熙路88号';
+
+          mapInstance = new AMap.Map('amap-container', {
+            zoom: zoom,
+            center: center
+          });
+          mapInstance.addControl(new AMap.ToolBar({ position: 'RB' }));
+          mapInstance.addControl(new AMap.Scale());
+
+          geocoderInstance = new AMap.Geocoder();
+
+          function addMarker(pos, title, address) {
+            if (currentMarker) mapInstance.remove(currentMarker);
+            if (currentInfoWindow) currentInfoWindow.close();
+
+            currentMarker = new AMap.Marker({
+              position: pos,
+              title: title,
+              extData: { address: address }
+            });
+            mapInstance.add(currentMarker);
+
+            var safeTitle = String(title || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            var safeAddr = String(address || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            currentInfoWindow = new AMap.InfoWindow({
+              content: '<div style="padding:10px 12px;font-size:13px;line-height:1.6;background:#fff;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.15);">' +
+                '<strong style="color:#1a3a2a;font-size:14px;">' + safeTitle + '</strong><br>' +
+                '<span style="color:#666;">' + safeAddr + '</span>' +
+                '</div>',
+              offset: new AMap.Pixel(0, -30),
+              autoMove: true,
+              closeWhenClickMap: true
+            });
+
+            currentInfoWindow.open(mapInstance, pos);
+            currentMarker.on('click', function() {
+              currentInfoWindow.open(mapInstance, currentMarker.getPosition());
+            });
+
+            mapInstance.setFitView(currentMarker);
+          }
+
+          if (searchKeyword) {
+            // Geocode the search keyword
+            geocoderInstance.getLocation(searchKeyword + ', 成都', function(status, result) {
+              if (status === 'complete' && result.geocodes && result.geocodes.length > 0) {
+                var location = result.geocodes[0].location;
+                var formattedAddress = result.geocodes[0].formattedAddress;
+                addMarker(location, searchKeyword, formattedAddress);
+                updateInfoPanel(searchKeyword, formattedAddress, false);
+                scrollToMap();
+              } else {
+                // Fallback: try just the keyword
+                geocoderInstance.getLocation(searchKeyword, function(status2, result2) {
+                  if (status2 === 'complete' && result2.geocodes && result2.geocodes.length > 0) {
+                    var loc = result2.geocodes[0].location;
+                    var addr = result2.geocodes[0].formattedAddress;
+                    addMarker(loc, searchKeyword, addr);
+                    updateInfoPanel(searchKeyword, addr, false);
+                    scrollToMap();
+                  } else {
+                    // Keyword not found: show default
+                    addMarker(center, markerTitle, markerAddress);
+                    updateInfoPanel(markerTitle, markerAddress, true);
+                    alert('未找到"' + searchKeyword + '"的位置，已显示默认位置。');
+                  }
+                });
+              }
+            });
+          } else {
+            // Show default marker
+            addMarker(center, markerTitle, markerAddress);
+            updateInfoPanel(markerTitle, markerAddress, true);
+            scrollToMap();
+          }
+        }).catch(function(e) {
+          console.error('地图加载失败：', e);
+        });
+      }
+
+      function handleSearch(keyword) {
+        if (!keyword) return;
+        // Reload map with new keyword
+        clearSearchKeyword();
+        var container = document.getElementById('amap-container');
+        if (container) {
+          container.innerHTML = '';
+          // Re-create the info panel content
+          var panel = document.querySelector('.map-info-panel');
+          if (panel) {
+            var titleEl = panel.querySelector('h4');
+            var addrEl = panel.querySelector('p');
+            if (titleEl) titleEl.textContent = '正在搜索: ' + keyword;
+            if (addrEl) addrEl.textContent = '请稍候...';
+          }
+          initMap(keyword);
+          scrollToMap();
+        }
+      }
+
+      // Listen for search trigger from contact page's own search box
+      window.addEventListener('global-search:trigger', function(e) {
+        handleSearch(e.detail.keyword);
+      });
+
+      if (document.getElementById('amap-container')) {
+        var keyword = getSearchKeyword();
+        clearSearchKeyword(); // Clean up URL/storage after reading
+        if (document.readyState === 'complete' || document.readyState === 'interactive') {
+          setTimeout(function() {
+            initMap(keyword);
+            if (keyword) scrollToMap();
+          }, 100);
+        } else {
+          initMap(keyword);
+          if (keyword) scrollToMap();
+        }
+      }
+
+      var faqItems = document.querySelectorAll('.faq-item');
+      faqItems.forEach(function(item) {
+        var header = item.querySelector('.faq-header');
+        if (header) {
+          header.addEventListener('click', function() {
+            var isOpen = item.classList.contains('open');
+            faqItems.forEach(function(other) {
+              other.classList.remove('open');
+            });
+            if (!isOpen) {
+              item.classList.add('open');
+            }
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,730 @@
+.culture-page {
+  min-height: 100vh;
+  background: var(--color-rice);
+}
+
+.culture-page .page-hero {
+  padding: 136px 20px 60px;
+  background: linear-gradient(to bottom, var(--color-bamboo), var(--color-bamboo-dark));
+  text-align: center;
+}
+
+.culture-page .page-hero h1 {
+  font-family: var(--font-serif);
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--color-white);
+  margin-bottom: 12px;
+}
+
+.culture-page .page-hero p {
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.culture-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 20px;
+}
+
+.culture-carousel {
+  margin-bottom: 80px;
+}
+
+.culture-carousel .carousel-container {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+.culture-carousel .carousel-wrapper {
+  aspect-ratio: 16/9;
+  position: relative;
+}
+
+.culture-carousel .carousel-item {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.culture-carousel .carousel-item.active {
+  opacity: 1;
+}
+
+.culture-carousel .carousel-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.culture-carousel .carousel-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(13, 31, 21, 0.7), transparent);
+  padding: 30px;
+}
+
+.culture-carousel .carousel-overlay p {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  color: var(--color-white);
+}
+
+.culture-carousel .carousel-controls {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 16px;
+  right: 16px;
+  display: flex;
+  justify-content: space-between;
+  z-index: 10;
+}
+
+.culture-carousel .carousel-controls button {
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.3);
+  border: none;
+  border-radius: 50%;
+  color: var(--color-white);
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.culture-carousel .carousel-controls button:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.culture-carousel .carousel-dots {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 10;
+}
+
+.culture-carousel .carousel-dots button {
+  width: 8px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.5);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.culture-carousel .carousel-dots button.active {
+  width: 24px;
+  border-radius: 4px;
+  background: var(--color-white);
+}
+
+.timeline-section {
+  margin-bottom: 80px;
+}
+
+.timeline-section h2,
+.culture-tabs-section h2 {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--color-bamboo);
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.timeline-container {
+  position: relative;
+}
+
+.timeline-line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, transparent, var(--color-gold), var(--color-bamboo), var(--color-gold), transparent);
+  transform: translateX(-50%);
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .timeline-line {
+    display: block;
+  }
+}
+
+.timeline-items {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.timeline-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+  opacity: 0;
+  transform: translateY(-50px);
+  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (min-width: 768px) {
+  .timeline-item {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .timeline-item:nth-child(odd) {
+    transform: translateY(-50px) translateX(-80px);
+  }
+
+  .timeline-item:nth-child(even) {
+    flex-direction: row-reverse;
+    transform: translateY(-50px) translateX(80px);
+  }
+}
+
+/* 进入可视区域: 向下+向中间汇聚 */
+.timeline-item.timeline-visible {
+  opacity: 1;
+  transform: translateY(0) translateX(0);
+}
+
+/* 离开可视区域(向上滚出): 向两边移开并向上 */
+.timeline-item.timeline-exit-up {
+  opacity: 0;
+}
+
+@media (min-width: 768px) {
+  .timeline-item.timeline-exit-up:nth-child(odd) {
+    transform: translateY(-60px) translateX(-80px);
+  }
+
+  .timeline-item.timeline-exit-up:nth-child(even) {
+    transform: translateY(-60px) translateX(80px);
+  }
+}
+
+/* 离开可视区域(向下滚出): 向两边移开并向下 */
+.timeline-item.timeline-exit-down {
+  opacity: 0;
+}
+
+@media (min-width: 768px) {
+  .timeline-item.timeline-exit-down:nth-child(odd) {
+    transform: translateY(60px) translateX(-80px);
+  }
+
+  .timeline-item.timeline-exit-down:nth-child(even) {
+    transform: translateY(60px) translateX(80px);
+  }
+}
+
+/* 交错动画: 每个item都有自己的延迟 */
+.timeline-item:nth-child(1) { transition-delay: 0ms; }
+.timeline-item:nth-child(2) { transition-delay: 80ms; }
+.timeline-item:nth-child(3) { transition-delay: 160ms; }
+.timeline-item:nth-child(4) { transition-delay: 240ms; }
+.timeline-item:nth-child(5) { transition-delay: 320ms; }
+.timeline-item:nth-child(6) { transition-delay: 400ms; }
+
+/* 卡片内部内容微调 */
+.timeline-item.timeline-visible .timeline-content .content-inner {
+  animation: inner-settle 0.6s ease-out 0.2s backwards;
+}
+
+@keyframes inner-settle {
+  0% {
+    transform: translateY(10px);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.timeline-dot {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .timeline-dot {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 16px;
+    height: 16px;
+    background: var(--color-gold);
+    border: 4px solid var(--color-rice);
+    border-radius: 50%;
+    z-index: 10;
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s,
+                opacity 0.6s ease;
+  }
+
+  .timeline-item.timeline-visible .timeline-dot {
+    transform: translate(-50%, -50%) scale(1);
+    animation: dot-pulse 2s cubic-bezier(0.4, 0, 0.2, 1) 0.6s infinite;
+  }
+}
+
+@keyframes dot-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(212, 168, 83, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(212, 168, 83, 0);
+  }
+}
+
+.image-modal.culture-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 9999;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  overflow: auto;
+}
+
+.image-modal.culture-modal.show {
+  display: flex !important;
+}
+
+.image-modal.culture-modal .modal-content {
+  background: #fff;
+  border-radius: 16px;
+  max-width: 600px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+  animation: modal-zoom-in 0.3s ease-out;
+}
+
+@keyframes modal-zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.image-modal.culture-modal .modal-content .close-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+  transition: all 0.3s;
+}
+
+.image-modal.culture-modal .modal-content .close-btn:hover {
+  background: rgba(0, 0, 0, 0.8);
+  transform: rotate(90deg);
+}
+
+.image-modal.culture-modal .modal-image {
+  width: 100%;
+  height: 280px;
+  overflow: hidden;
+  border-radius: 16px 16px 0 0;
+}
+
+.image-modal.culture-modal .modal-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.image-modal.culture-modal .modal-body {
+  padding: 24px;
+}
+
+.image-modal.culture-modal .modal-body h2 {
+  font-size: 24px;
+  color: #1a3a2a;
+  margin-bottom: 8px;
+}
+
+.image-modal.culture-modal .modal-body .location {
+  font-size: 14px;
+  color: #d4a844;
+  margin-bottom: 12px;
+}
+
+.image-modal.culture-modal .modal-body p {
+  font-size: 15px;
+  color: #4a4a4a;
+  line-height: 1.7;
+}
+
+.culture-page .tabs-content .culture-card {
+  cursor: pointer;
+}
+
+.timeline-content {
+  width: 100%;
+  background: var(--color-white);
+  border-radius: 16px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  transition: all 0.3s;
+}
+
+@media (min-width: 768px) {
+  .timeline-content {
+    width: calc(50% - 20px);
+  }
+  
+  .timeline-item:nth-child(even) .timeline-content {
+    margin-left: 20px;
+  }
+  
+  .timeline-item:nth-child(odd) .timeline-content {
+    margin-right: 20px;
+  }
+}
+
+.timeline-content:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.timeline-content .content-inner {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 768px) {
+  .timeline-content .content-inner {
+    flex-direction: row;
+  }
+}
+
+.timeline-content .content-image {
+  height: 200px;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .timeline-content .content-image {
+    width: 40%;
+    height: auto;
+  }
+}
+
+.timeline-content .content-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.timeline-content:hover .content-image img {
+  transform: scale(1.05);
+}
+
+.timeline-content .content-body {
+  padding: 20px;
+}
+
+@media (min-width: 768px) {
+  .timeline-content .content-body {
+    width: 60%;
+  }
+}
+
+.timeline-content .content-body .year-tag {
+  display: inline-block;
+  padding: 4px 12px;
+  background: rgba(212, 168, 83, 0.1);
+  color: var(--color-gold-dark);
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+.timeline-content .content-body h3 {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-bamboo);
+  margin-bottom: 8px;
+}
+
+.timeline-content .content-body p {
+  font-size: 14px;
+  color: var(--color-ink);
+  line-height: 1.6;
+}
+
+.culture-tabs-section {
+  margin-bottom: 80px;
+}
+
+.tabs-header {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  margin-bottom: 40px;
+  gap: 0;
+}
+
+.tabs-header button {
+  padding: 16px 32px;
+  background: none;
+  border: none;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-ink);
+  cursor: pointer;
+  position: relative;
+  transition: color 0.2s;
+  margin-bottom: -1px;
+}
+
+.tabs-header button.active {
+  color: var(--color-bamboo);
+}
+
+.tabs-header button.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 20%;
+  right: 20%;
+  height: 3px;
+  background: var(--color-bamboo);
+  border-radius: 2px 2px 0 0;
+}
+
+.tabs-content > div {
+  display: none;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.tabs-content > div:first-child {
+  display: grid;
+}
+
+@media (max-width: 768px) {
+  .tabs-content > div {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .tabs-content > div {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tabs-content .culture-card {
+  background: var(--color-white);
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: box-shadow 0.3s ease,
+              transform 0.3s ease;
+  opacity: 1;
+  transform: translateY(0) translateX(0);
+  position: relative;
+  height: 280px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.tabs-content .culture-card.filter-hidden {
+  opacity: 0;
+  transform: translateY(20px) translateX(-15px);
+  pointer-events: none;
+}
+
+.tabs-content .culture-card.filter-showing {
+  animation: culture-card-slide-in 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes culture-card-slide-in {
+  0% {
+    opacity: 0;
+    transform: translateY(25px) translateX(15px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) translateX(0);
+  }
+}
+
+.tabs-content .culture-card:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+}
+
+.tabs-content .culture-card .card-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 140px;
+  overflow: hidden;
+  border-radius: 16px 16px 16px 16px;
+  transition: height 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+              border-radius 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tabs-content .culture-card:hover .card-image {
+  height: 100%;
+  border-radius: 16px;
+}
+
+.tabs-content .culture-card .card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tabs-content .culture-card:hover .card-image img {
+  transform: scale(1.05);
+}
+
+.tabs-content .culture-card .card-image::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0;
+  background: linear-gradient(to top,
+    rgba(13, 31, 21, 0.85) 0%,
+    rgba(13, 31, 21, 0.6) 30%,
+    rgba(13, 31, 21, 0) 100%);
+  transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0;
+}
+
+.tabs-content .culture-card:hover .card-image::after {
+  height: 100%;
+  opacity: 1;
+}
+
+.tabs-content .culture-card .card-body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 18px 20px;
+  text-align: center;
+  background: var(--color-white);
+  transition: background 0.4s ease,
+              padding 0.4s ease,
+              transform 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+              color 0.4s ease;
+}
+
+.tabs-content .culture-card:hover .card-body {
+  background: transparent;
+  transform: translateY(-10px);
+}
+
+.tabs-content .culture-card .card-body .year {
+  font-size: 12px;
+  color: var(--color-gold-dark);
+  margin-bottom: 6px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  transition: color 0.4s ease;
+}
+
+.tabs-content .culture-card:hover .card-body .year {
+  color: var(--color-gold);
+}
+
+.tabs-content .culture-card .card-body h3 {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-bamboo);
+  margin: 0;
+  line-height: 1.3;
+  transition: color 0.4s ease;
+}
+
+.tabs-content .culture-card:hover .card-body h3 {
+  color: var(--color-white);
+}
+
+.tabs-content .culture-card .card-body p {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  margin: 0;
+  padding: 0 6px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.6;
+  text-align: center;
+  transform: translateX(-15px);
+  transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.4s ease 0.1s,
+              transform 0.4s cubic-bezier(0.4, 0, 0.2, 1) 0.1s,
+              margin-top 0.4s ease;
+}
+
+.tabs-content .culture-card:hover .card-body p {
+  max-height: 100px;
+  opacity: 1;
+  transform: translateX(0);
+  margin-top: 10px;
+}
+
+/* 时间线中线也做一个从上向下的渐显动画 */
+@media (min-width: 768px) {
+  .timeline-line {
+    height: 0;
+    transition: height 1.2s ease-out;
+  }
+
+  .timeline-container.timeline-visible .timeline-line {
+    height: 100%;
+  }
+}

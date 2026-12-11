@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>成都文化 - 天府成都旅游网</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/culture.css">
+  <link rel="stylesheet" href="css/user.css">
+</head>
+<body>
+  <div class="top-ad">
+    <span>🌼 成都欢迎您 | 2026成都国际马拉松火热报名中</span>
+    <button class="close-btn">&times;</button>
+  </div>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <img src="public/images/logo/logo.png" alt="天府成都" class="logo-icon">
+        <div class="logo-text">天府成都</div>
+      </a>
+      
+      <div class="nav-links">
+        <a href="index.html">首页</a>
+        <a href="scenic.html">景点</a>
+        <a href="food.html">美食</a>
+        <a href="culture.html" class="active">文化</a>
+        <a href="about.html">关于成都</a>
+        <a href="contact.html">联系我们</a>
+      </div>
+      
+      <div class="nav-right">
+        <div class="search-box">
+          <div class="search-wrapper">
+            <input type="text" id="global-search" placeholder="搜索文化或地址...">
+            <button id="global-search-btn">🔍</button>
+          </div>
+        </div>
+        
+        <div id="user-area"></div>
+        
+        <button class="menu-toggle">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="subnavbar">
+    <div class="subnav-container">
+      <a href="javascript:void(0)" class="subnav-item active" data-category="all">全部文化</a>
+      <a href="javascript:void(0)" class="subnav-item" data-category="opera">川剧变脸</a>
+      <a href="javascript:void(0)" class="subnav-item" data-category="tea">茶文化</a>
+      <a href="javascript:void(0)" class="subnav-item" data-category="embroidery">蜀绣</a>
+      <a href="javascript:void(0)" class="subnav-item" data-category="panda">大熊猫文化</a>
+      <a href="javascript:void(0)" class="subnav-item" data-category="sanguo">三国文化</a>
+    </div>
+  </div>
+
+  <div class="culture-page">
+    <div class="page-hero">
+      <h1>成都文化</h1>
+      <p>探索千年文化底蕴，感受天府之国的独特魅力</p>
+    </div>
+
+    <div id="recommend-bar"></div>
+
+    <div class="culture-content">
+      <div class="culture-carousel">
+        <div class="carousel-container">
+          <div class="carousel-wrapper">
+            <div class="carousel-item active">
+              <img src="public/images/culture/opera.jpg" alt="川剧变脸">
+              <div class="carousel-overlay">
+                <p>川剧变脸 - 中国戏剧艺术的瑰宝</p>
+              </div>
+            </div>
+            
+            <div class="carousel-item">
+              <img src="public/images/culture/teahouse.jpg" alt="成都茶文化">
+              <div class="carousel-overlay">
+                <p>成都茶文化 - 慢生活的艺术</p>
+              </div>
+            </div>
+            
+            <div class="carousel-item">
+              <img src="public/images/culture/shuxiu.jpg" alt="蜀绣">
+              <div class="carousel-overlay">
+                <p>蜀绣 - 中国四大名绣之一</p>
+              </div>
+            </div>
+            
+            <div class="carousel-item">
+              <img src="public/images/culture/art.jpg" alt="成都当代艺术">
+              <div class="carousel-overlay">
+                <p>成都当代艺术 - 文化创新发展</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="carousel-controls">
+            <button class="prev-btn">‹</button>
+            <button class="next-btn">›</button>
+          </div>
+          
+          <div class="carousel-dots">
+            <button class="active"></button>
+            <button></button>
+            <button></button>
+            <button></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-section">
+        <h2>成都文化发展历程</h2>
+        <div class="timeline-container">
+          <div class="timeline-line"></div>
+          <div class="timeline-items">
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-content">
+                <div class="content-inner">
+                  <div class="content-image">
+                    <img src="public/images/culture/qin.jpg" alt="古蜀国时期">
+                  </div>
+                  <div class="content-body">
+                    <span class="year-tag">约公元前2500年</span>
+                    <h3>古蜀国文明</h3>
+                    <p>成都平原出现早期文明，宝墩文化兴起，为后来的古蜀国奠定了基础。三星堆和金沙遗址见证了这一时期的辉煌。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-content">
+                <div class="content-inner">
+                  <div class="content-image">
+                    <img src="public/images/culture/dujingyan.jpg" alt="都江堰">
+                  </div>
+                  <div class="content-body">
+                    <span class="year-tag">公元前256年</span>
+                    <h3>都江堰建成</h3>
+                    <p>李冰父子修建都江堰水利工程，使成都平原成为"天府之国"，至今仍在发挥作用。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-content">
+                <div class="content-inner">
+                  <div class="content-image">
+                    <img src="public/images/culture/sanguo.jpg" alt="三国时期">
+                  </div>
+                  <div class="content-body">
+                    <span class="year-tag">三国时期</span>
+                    <h3>蜀汉文化繁荣</h3>
+                    <p>成都成为蜀汉政权的都城，诸葛亮在此运筹帷幄，三国文化深入人心，武侯祠成为重要纪念地。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-content">
+                <div class="content-inner">
+                  <div class="content-image">
+                    <img src="public/images/culture/tang.jpg" alt="唐代成都">
+                  </div>
+                  <div class="content-body">
+                    <span class="year-tag">唐代</span>
+                    <h3>诗歌文化鼎盛</h3>
+                    <p>杜甫流寓成都，创作了大量诗篇，杜甫草堂成为中国文学史上的重要地标。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-content">
+                <div class="content-inner">
+                  <div class="content-image">
+                    <img src="public/images/culture/opera.jpg" alt="川剧">
+                  </div>
+                  <div class="content-body">
+                    <span class="year-tag">清代</span>
+                    <h3>川剧艺术成熟</h3>
+                    <p>川剧形成完整的艺术体系，变脸、吐火等绝技闻名天下，成为中国戏剧的瑰宝。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-content">
+                <div class="content-inner">
+                  <div class="content-image">
+                    <img src="public/images/culture/art.jpg" alt="现代成都">
+                  </div>
+                  <div class="content-body">
+                    <span class="year-tag">现代</span>
+                    <h3>文化创新发展</h3>
+                    <p>成都融合传统与现代，成为新一线城市的代表，文化创意产业蓬勃发展，大熊猫文化走向世界。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="culture-tabs-section">
+        <h2>特色文化体验</h2>
+        <div class="tabs-container">
+          <div class="tabs-header">
+            <button class="active" data-category="opera">川剧变脸</button>
+            <button data-category="tea">茶文化</button>
+            <button data-category="embroidery">蜀绣</button>
+            <button data-category="panda">大熊猫文化</button>
+          </div>
+          
+          <div class="tabs-content">
+            <div data-category="opera">
+              <div class="culture-card">
+                <div class="card-image">
+                  <img src="public/images/culture/chuanjubianliangbiaoyan.jpg" alt="川剧变脸">
+                </div>
+                <div class="card-body">
+                  <div class="year">国家级非遗</div>
+                  <h3>川剧变脸表演</h3>
+                  <p>川剧变脸是川剧表演中的特技之一，通过快速变换脸谱来表现人物情绪的变化，令人叹为观止。</p>
+                </div>
+              </div>
+              
+              <div class="culture-card">
+                <div class="card-image">
+                  <img src="public/images/culture/chuanjutuhuo.jpg" alt="川剧吐火">
+                </div>
+                <div class="card-body">
+                  <div class="year">传统技艺</div>
+                  <h3>川剧吐火</h3>
+                  <p>川剧吐火是川剧中的另一项绝技，表演者口中喷出火焰，配合剧情营造神秘氛围。</p>
+                </div>
+              </div>
+              
+              <div class="culture-card">
+                <div class="card-image">
+                  <img src="public/images/culture/chuanjutiyanguan.jpg" alt="川剧表演">
+                </div>
+                <div class="card-body">
+                  <div class="year">文化体验</div>
+                  <h3>川剧体验馆</h3>
+                  <p>成都多个剧场提供川剧表演和体验活动，游客可以近距离感受川剧艺术的魅力。</p>
+                </div>
+              </div>
+
+              <div class="culture-card">
+                <div class="card-image">
+                  <img src="public/images/culture/chuanjuchangqiangyishu.jpg" alt="川剧唱腔">
+                </div>
+                <div class="card-body">
+                  <div class="year">传统音乐</div>
+                  <h3>川剧唱腔艺术</h3>
+                  <p>川剧唱腔独特，包括高腔、胡琴、弹戏、灯戏、昆腔五种声腔，是川剧艺术的灵魂。</p>
+                </div>
+              </div>
+
+              <div class="culture-card">
+                <div class="card-image">
+                  <img src="public/images/culture/chanjufushiyutoushi.jpg" alt="川剧服饰">
+                </div>
+                <div class="card-body">
+                  <div class="year">精美工艺</div>
+                  <h3>川剧服饰与头饰</h3>
+                  <p>川剧服饰华美，刺绣精美，头饰独特，是中国戏曲中的瑰宝，具有极高艺术价值。</p>
+                </div>
+              </div>
+
+              <div class="culture-card">
+                <div class="card-image">
+                  <img src="public/images/culture/jinjiangjuchang.jpg" alt="锦江剧场">
+                </div>
+                <div class="card-body">
+                  <div class="year">百年剧场</div>
+                  <h3>锦江剧场</h3>
+                  <p>成都锦江剧场是川剧演出的重要场所，百年历史，是川剧文化的传承之地。</p>
+                </div>
+              </div>
+
+              <div class="culture-card">
+                <div class="card-image">
+                  <img src="public/images/culture/huanjumingjiayujumu.jpg" alt="川剧人物">
+                </div>
+                <div class="card-body">
+                  <div class="year">戏剧历史</div>
+                  <h3>川剧名家与剧目</h3>
+                  <p>《白蛇传》《柳荫记》等经典川剧剧目深受观众喜爱，名家辈出传承川剧艺术。</p>
+                </div>
+              </div>
+
+              <div class="culture-card">
+                <div class="card-image">
+                  <img src="public/images/culture/chuanjugundeng.jpg" alt="滚灯表演">
+                </div>
+                <div class="card-body">
+                  <div class="year">喜剧经典</div>
+                  <h3>川剧滚灯</h3>
+                  <p>滚灯是川剧中的经典喜剧表演，演员头顶油灯完成各种高难度动作，幽默风趣技艺精湛。</p>
+                </div>
+              </div>
+            </div>
+
+            <div data-category="tea">
+              <div class="culture-card">
+                <div class="card-image">
+                  <img src="public/images/culture/teahouse.jpg" alt="成都茶馆">
+                </div>
+                <div class="card-body">
+                  <div class="year">文化名片</div>
+                  <h3>成都茶馆文化</h3>
+                  <p>成都茶馆是市民生活的重要场所，喝茶、聊天、打牌，体现了成都人悠闲的生活态度。</p>
+                </div>
+              </div>
+              
+              <div class="culture-card">
+                <div class="card-image">
+                  <img src="public/images/culture/changzuihuchayi.jpg" alt="茶道">
+                </div>
+                <div class="card-body">
+                  <div class="year">传统艺术</div>
+                  <h3>长嘴壶茶艺</h3>
+                  <p>长嘴壶茶艺是四川特有的茶道表演形式，壶嘴长达一米，表演者用各种姿势倒茶，技艺精湛。</p>
+                </div>
+              </div>
+              
+              <div class="culture-card">
+                <div class="card-image">
+                  <img src="public/images/culture/mengdingshancha.jpg" alt="茶园">
+                </div>
+                <div class="card-body">
+                  <div class="year">特产</div>
+                  <h3>蒙顶山茶</h3>
+                  <p>蒙顶山茶是中国历史上最著名的名茶之一，产于成都附近的蒙顶山，品质上乘。</p>
+                </div>
+              </div>
+
+              <div class="culture-card">
+                <div class="card-image">
+                  <img src="public/images/culture/gaiwancha.jpg" alt="盖碗茶">
+                </div>
+                <div class="card-body">
+                  <div class="year">成都特色</div>
+                  <h3>盖碗茶</h3>
+                  <p>盖碗茶是成都独特的饮茶方式，由茶盖、茶碗、茶托三件组成，体验四川茶文化精髓。</p>
+                </div>
+              </div>
+
+              <div class="culture-card">
+                <div class="card-image">
+                  <img src="public/images/culture/chaguancaier.jpg" alt="采耳">
+                </div>
+                <div class="card-body">
+                  <div class="year">休闲特色</div>
+                  <h3>茶馆采耳</h3>
+                  <p>成都茶馆内的采耳师傅技艺精湛，一边品茶一边享受采耳服务是独特的成都体验。</p>
+                </div>
+              </div>
+
+              <div class="culture-card">
+                <div class="card-image">
+                  <img src="public/images/culture/qingchengshancha.jpg" alt="都江堰茶">
+                </div>
+                <div class="card-body">
+                  <div class="year">历史悠久</div>
+                  <h3>青城山茶</h3>
+                  <p>青城山茶产自道教圣地青城山，清香高雅，是成都地区最具代表性的本地名茶。</p>
+                </div>
+              </div>
+
+              <div class="culture-card">
+                <div class="card-image">
+                  <img src="public/images/culture/chayibiaoyan.jpg" alt="品茶">
+                </div>
+                <div class="card-body">
+                  <div class="year">文化传承</div>
+                  <h3>茶艺表演</h3>
+                  <p>成都茶艺师将传统茶道与表演艺术融合，在品茗的同时欣赏优美的茶技表演。</p>
+                </div>
+              </div>
+
+              <div class="culture-card">
+                <div class="card-image">
+                  <img src="public/images/culture/hemingchagua.jpg" alt="人民公园">
+                </div>
+                <div class="card-body">
+                  <div class="year">百年老茶馆</div>
+                  <h3>鹤鸣茶馆</h3>
+                  <p>人民公园的鹤鸣茶馆是成都最著名的百年老茶馆，青砖绿瓦，见证了成都茶文化的变迁。</p>
+                </div>
+              </div>
+            </div>
+
+            <div data-category="embroidery">
+              <div class="culture-card">
+                <div class="card-image">
+                  <img src="public/images/culture/shuxiuyishu.jpg" alt="蜀绣">
+                </div>
+                <div class="card-body">
+                  <div class="year">中国四大名绣</div>
+                  <h3>蜀绣艺术</h3>
+                  <p>蜀绣与苏绣、湘绣、粤绣并称中国四大名绣，以针法细腻、色彩鲜艳著称。</p>
+                </div>
+              </div>
+              
+              <div class="culture-card">
+                <div class="card-image">
+                  <img src="public/images/culture/shuxiuchuancheng.jpg" alt="蜀绣制作">
+                </div>
+                <div class="card-body">
+                  <div class="year">非遗传承</div>
+                  <h3>蜀绣传承</h3>
+                  <p>蜀绣技艺代代相传，国家级传承人致力于保护和发扬这一传统工艺，开设培训班培养新人。</p>
+                </div>
+              </div>
+              
+              <div class="culture-card">
+                <div class="card-image">
+                  <img src="public/images/culture/shuxiuxiongmao.jpg" alt="蜀绣熊猫">
+                </div>
+                <div class="card-body">
+                  <div class="year">特色产品</div>
+                  <h3>蜀绣熊猫</h3>
+                  <p>以大熊猫为主题的蜀绣作品是成都特色纪念品，精美细腻，深受游客喜爱。</p>
+                </div>
+              </div>
+
+              <div class="culture-card">
+                <div class="card-image">
+                  <img src="public/images/culture/shuxiuliyu.jpg" alt="蜀绣鲤鱼">
+                </div>
+                <div class="card-body">
+                  <div class="year">经典题材</div>
+                  <h3>蜀绣鲤鱼</h3>
+                  <p>蜀绣中的鲤鱼作品栩栩如生，针脚细密，色彩层次丰富，寓意吉祥年年有余。</p>
+                </div>
+              </div>
+
+              <div class="culture-card">
+                <div class="card-image">
+                  <img src="public/images/culture/shuxiuhualiao.jpg" alt="蜀绣花鸟">
+                </div>
+                <div class="card-body">
+                  <div class="year">艺术杰作</div>
+                  <h3>蜀绣花鸟</h3>
+                  <p>蜀绣花鸟画工精细，以针代笔，以线代墨，将中国传统绘画艺术完美呈现于丝绸之上。</p>
+                </div>
+              </div>
+
+              <div class="culture-card">
+                <div class="card-image">
+                  <img src="public/images/culture/shuxiugongfangtiyan.jpg" alt="蜀绣工坊">
+                </div>
+                <div class="card-body">
+                  <div class="year">手作体验</div>
+                  <h3>蜀绣工坊体验</h3>
+                  <p>成都多家蜀绣工坊提供亲手刺绣体验活动，可以亲手制作一件属于自己的蜀绣作品。</p>
+                </div>
+              </div>
+
+              <div class="culture-card">
+                <div class="card-image">
+                  <img src="public/images/culture/shuxiu.jpg" alt="蜀绣针法">
+                </div>
+                <div class="card-body">
+                  <div class="year">独特技艺</div>
+                  <h3>蜀绣针法</h3>
+                  <p>蜀绣有上百种独特针法，晕针、纱针、点针、复盖针等技艺精湛，构成了蜀绣独特的艺术风格。</p>
+                </div>
+              </div>
+
+              <div class="culture-card">
+                <div class="card-image">
+                  <img src="public/images/culture/shuxiudaxingbihua.jpg" alt="蜀绣屏风">
+                </div>
+                <div class="card-body">
+                  <div class="year">大型作品</div>
+                  <h3>蜀绣大型壁画</h3>
+                  <p>蜀绣大型作品如屏风、壁画等气势磅礴，装饰性极强，是中国传统刺绣艺术的巅峰之作。</p>
+                </div>
+              </div>
+            </div>
+
+            <div data-category="panda">
+              <div class="culture-card">
+                <div class="card-image">
+                  <img src="public/images/culture/daxiongmaobaohu.jpg" alt="成都文化">
+                </div>
+                <div class="card-body">
+                  <div class="year">国宝</div>
+                  <h3>大熊猫保护</h3>
+                  <p>成都大熊猫繁育研究基地是全球最大的大熊猫保护中心，为大熊猫的繁育和保护做出了重要贡献。</p>
+                </div>
+              </div>
+              
+              <div class="culture-card">
+                <div class="card-image">
+                  <img src="public/images/culture/xiongmaowenhua.jpg" alt="熊猫博物馆">
+                </div>
+                <div class="card-body">
+                  <div class="year">文化推广</div>
+                  <h3>大熊猫文化</h3>
+                  <p>大熊猫已成为成都乃至中国的文化符号，熊猫主题的文化活动和衍生品丰富多彩。</p>
+                </div>
+              </div>
+              
+              <div class="culture-card">
+                <div class="card-image">
+                  <img src="public/images/culture/xiongmaowaijiao.jpg" alt="熊猫外交">
+                </div>
+                <div class="card-body">
+                  <div class="year">国际交流</div>
+                  <h3>熊猫外交</h3>
+                  <p>大熊猫作为友好使者，被送往世界各地，促进了中国与各国的文化交流和友谊。</p>
+                </div>
+              </div>
+
+              <div class="culture-card">
+                <div class="card-image">
+                  <img src="public/images/culture/xiongmaobowuguan.jpg" alt="熊猫博物馆">
+                </div>
+                <div class="card-body">
+                  <div class="year">科普教育</div>
+                  <h3>熊猫博物馆</h3>
+                  <p>成都熊猫博物馆展示大熊猫历史与文化，是游客必看之处，了解熊猫的过去与未来。</p>
+                </div>
+              </div>
+
+              <div class="culture-card">
+                <div class="card-image">
+                  <img src="public/images/culture/xiongmaogu.jpg" alt="熊猫基地">
+                </div>
+                <div class="card-body">
+                  <div class="year">生态旅游</div>
+                  <h3>熊猫谷</h3>
+                  <p>都江堰熊猫谷让大熊猫回归自然，游客可以在自然环境中近距离观赏大熊猫的日常生活。</p>
+                </div>
+              </div>
+
+              <div class="culture-card">
+                <div class="card-image">
+                  <img src="public/images/culture/xiongmaota.jpg" alt="熊猫文化">
+                </div>
+                <div class="card-body">
+                  <div class="year">主题园区</div>
+                  <h3>熊猫塔</h3>
+                  <p>成都天府熊猫塔是成都地标，以熊猫为主题，是感受成都熊猫文化的重要景点之一。</p>
+                </div>
+              </div>
+
+              <div class="culture-card">
+                <div class="card-image">
+                  <img src="public/images/culture/xiongmaowenchuang.jpg" alt="熊猫文创">
+                </div>
+                <div class="card-body">
+                  <div class="year">文创产品</div>
+                  <h3>熊猫文创周边</h3>
+                  <p>以熊猫为主题的文创产品风靡全球，从文具到服装，从美食到玩具，深受全世界喜爱。</p>
+                </div>
+              </div>
+
+              <div class="culture-card">
+                <div class="card-image">
+                  <img src="public/images/culture/xiongmaokexueyanjiu.jpg" alt="熊猫繁殖">
+                </div>
+                <div class="card-body">
+                  <div class="year">科学研究</div>
+                  <h3>熊猫科学研究</h3>
+                  <p>成都大熊猫繁育研究基地开展大熊猫科学研究与繁殖项目，为大熊猫的保护做出了巨大贡献。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="image-modal culture-modal">
+    <div class="modal-content">
+      <button class="close-btn">&times;</button>
+      <div class="modal-image">
+        <img src="" alt="文化体验详情">
+      </div>
+      <div class="modal-body">
+        <h2></h2>
+        <div class="location"></div>
+        <p></p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-section">
+        <h3>关于我们</h3>
+        <p>成都旅游官方网站，为您提供最全面的成都旅游信息。</p>
+      </div>
+      
+      <div class="footer-section">
+        <h3>快速链接</h3>
+        <ul>
+          <li><a href="index.html">首页</a></li>
+          <li><a href="scenic.html">景点</a></li>
+          <li><a href="food.html">美食</a></li>
+          <li><a href="culture.html">文化</a></li>
+          <li><a href="about.html">关于成都</a></li>
+          <li><a href="contact.html">联系我们</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h3>联系方式</h3>
+        <ul class="contact-info">
+          <li>📞 400-000-0000</li>
+          <li>📧 service@chengdu.com</li>
+          <li>📍 成都市锦江区春熙路</li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h3>关注我们</h3>
+        <div class="social-links">
+          <a href="#" title="微信">💬</a>
+          <a href="#" title="微博">📱</a>
+          <a href="#" title="抖音">🎵</a>
+          <a href="#" title="小红书">📕</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      © 2026 天府成都旅游网 版权所有 | 蜀ICP备12345678号
+    </div>
+  </footer>
+
+  <button class="back-to-top">↑</button>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/gesture.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      initCarousel('.culture-carousel');
+      App.initRecommendBar('#recommend-bar');
+
+      // 时间线滚动动画 - IntersectionObserver
+      function initTimelineAnimation() {
+        const timelineContainer = document.querySelector('.timeline-container');
+        const timelineItems = document.querySelectorAll('.timeline-item');
+
+        if (!timelineContainer || timelineItems.length === 0) return;
+
+        // 监听 timeline-container 触发中线动画
+        const containerObserver = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('timeline-visible');
+            } else {
+              entry.target.classList.remove('timeline-visible');
+            }
+          });
+        }, {
+          threshold: 0.1,
+          rootMargin: '-10% 0px -10% 0px'
+        });
+
+        containerObserver.observe(timelineContainer);
+
+        // 监听每个 timeline-item
+        const itemObserver = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            const item = entry.target;
+
+            if (entry.isIntersecting) {
+              // 进入可视区域: 显示向下+向中间汇聚动画
+              item.classList.remove('timeline-exit-up', 'timeline-exit-down');
+              item.classList.add('timeline-visible');
+            } else {
+              // 离开可视区域: 判断是向上还是向下离开
+              if (entry.boundingClientRect.top < 0) {
+                // 从顶部滚出: 向上+向两边散开
+                item.classList.remove('timeline-visible', 'timeline-exit-down');
+                item.classList.add('timeline-exit-up');
+              } else {
+                // 从底部滚出: 向下+向两边散开
+                item.classList.remove('timeline-visible', 'timeline-exit-up');
+                item.classList.add('timeline-exit-down');
+              }
+            }
+          });
+        }, {
+          threshold: 0.2,
+          rootMargin: '0px 0px -10% 0px'
+        });
+
+        timelineItems.forEach(function(item) {
+          itemObserver.observe(item);
+        });
+      }
+
+      initTimelineAnimation();
+
+      // Category → tab index mapping
+      const categoryToIndex = {
+        all: 0,
+        opera: 0,
+        tea: 1,
+        embroidery: 2,
+        panda: 3
+      };
+
+      const tabsContainer = document.querySelector('.tabs-container');
+      const tabsHeader = tabsContainer ? tabsContainer.querySelector('.tabs-header') : null;
+      const tabsContents = tabsContainer ? tabsContainer.querySelectorAll('.tabs-content > div') : null;
+      const tabButtons = tabsHeader ? tabsHeader.querySelectorAll('button') : [];
+
+      function activateTab(index) {
+        if (!tabsContainer || !tabButtons.length) return;
+        tabButtons.forEach(function(btn, i) {
+          btn.classList.remove('active');
+        });
+
+        if (tabsContents) {
+          tabsContents.forEach(function(content, i) {
+            const cards = content.querySelectorAll('.culture-card');
+            if (i === index) {
+              // 显示这个 tab：先清除隐藏类，再添加显示类
+              content.style.display = 'grid';
+              cards.forEach(function(card, cardIndex) {
+                card.classList.remove('filter-hidden', 'filter-showing');
+                // 强制重排后添加动画类
+                void card.offsetWidth;
+                setTimeout(function() {
+                  card.classList.add('filter-showing');
+                }, cardIndex * 50);
+              });
+            } else {
+              // 隐藏其他 tab：清除显示类，添加隐藏类
+              cards.forEach(function(card) {
+                card.classList.remove('filter-showing');
+                card.classList.add('filter-hidden');
+              });
+              setTimeout(function() {
+                content.style.display = 'none';
+              }, 300);
+            }
+          });
+        }
+
+        if (tabButtons[index]) {
+          tabButtons[index].classList.add('active');
+        }
+      }
+
+      function updateSubnav(category) {
+        const subnavItems = document.querySelectorAll('.subnavbar .subnav-item[data-category]');
+        subnavItems.forEach(function(item) {
+          item.classList.remove('active');
+        });
+        const matching = document.querySelector('.subnavbar .subnav-item[data-category="' + category + '"]');
+        if (matching) matching.classList.add('active');
+      }
+
+      function applyCultureCategory(category) {
+        // Update subnav active state
+        updateSubnav(category);
+
+        // For 三国文化, scroll to the timeline section
+        if (category === 'sanguo') {
+          const target = document.querySelector('.timeline-section') || document.querySelector('.culture-content');
+          if (target) {
+            const rect = target.getBoundingClientRect();
+            window.scrollTo({
+              top: rect.top + window.pageYOffset - 100,
+              behavior: 'smooth'
+            });
+          }
+          // Also activate a default tab
+          activateTab(0);
+          return;
+        }
+
+        // For other categories, activate the matching tab
+        const index = categoryToIndex[category];
+        if (typeof index === 'number' && tabButtons.length > index) {
+          activateTab(index);
+
+          // Scroll to tabs section
+          const target = document.querySelector('.culture-tabs-section');
+          if (target) {
+            const rect = target.getBoundingClientRect();
+            window.scrollTo({
+              top: rect.top + window.pageYOffset - 100,
+              behavior: 'smooth'
+            });
+          }
+        }
+      }
+
+      // Initialize: show first tab, hide others
+      activateTab(0);
+
+      function initCultureModal() {
+        const modal = document.querySelector('.image-modal.culture-modal');
+        if (!modal) {
+          console.error('Modal element not found');
+          return;
+        }
+        
+        const closeBtn = modal.querySelector('.close-btn');
+        const cards = document.querySelectorAll('.culture-tabs-section .culture-card');
+
+        console.log('Culture modal init: modal=', modal, 'cards count=', cards.length);
+
+        if (cards.length === 0) {
+          console.error('No culture cards found');
+          return;
+        }
+
+        function openModal(title, location, description, imageSrc) {
+          const modalH2 = modal.querySelector('.modal-body h2');
+          const modalLocation = modal.querySelector('.modal-body .location');
+          const modalP = modal.querySelector('.modal-body p');
+          const modalImg = modal.querySelector('.modal-image img');
+          
+          if (modalH2) modalH2.textContent = title || '';
+          if (modalLocation) modalLocation.textContent = location || '';
+          if (modalP) modalP.textContent = description || '';
+          if (modalImg) modalImg.src = imageSrc || '';
+          
+          modal.classList.add('show');
+          document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+          modal.classList.remove('show');
+          document.body.style.overflow = '';
+        }
+
+        cards.forEach(function(card) {
+          card.style.cursor = 'pointer';
+          card.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            const img = card.querySelector('.card-image img');
+            const title = card.querySelector('.card-body h3')?.textContent || '';
+            const location = card.querySelector('.card-body .year')?.textContent || '';
+            const description = card.querySelector('.card-body p')?.textContent || '';
+            const imageSrc = img?.src || '';
+            
+            console.log('Opening modal:', title, imageSrc);
+            openModal(title, location, description, imageSrc);
+          });
+        });
+
+        if (closeBtn) {
+          closeBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            closeModal();
+          });
+        }
+
+        modal.addEventListener('click', function(e) {
+          if (e.target === modal) {
+            closeModal();
+          }
+        });
+
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape' && modal.classList.contains('show')) {
+            closeModal();
+          }
+        });
+      }
+
+      setTimeout(function() {
+        initCultureModal();
+      }, 100);
+
+      // Bind subnavbar clicks
+      const subNavItems = document.querySelectorAll('.subnavbar .subnav-item[data-category]');
+      subNavItems.forEach(function(item) {
+        item.addEventListener('click', function(e) {
+          if (e.preventDefault) e.preventDefault();
+          const category = item.dataset.category;
+          if (category) applyCultureCategory(category);
+        });
+      });
+
+      // Bind tab header button clicks (also update subnavbar)
+      tabButtons.forEach(function(btn, index) {
+        btn.addEventListener('click', function() {
+          activateTab(index);
+          const category = btn.dataset.category;
+          if (category) updateSubnav(category);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

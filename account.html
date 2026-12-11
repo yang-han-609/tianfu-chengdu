@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人中心 - 天府成都旅游网</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/user.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <img src="public/images/logo/logo.png" alt="天府成都" class="logo-icon">
+        <div class="logo-text">天府成都</div>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">首页</a>
+        <a href="scenic.html">景点</a>
+        <a href="food.html">美食</a>
+        <a href="culture.html">文化</a>
+        <a href="about.html">关于成都</a>
+        <a href="contact.html">联系我们</a>
+      </div>
+      <div class="nav-right">
+        <button class="menu-toggle">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="tf-page">
+    <div class="tf-container">
+      <div class="account-layout">
+        <!-- 侧边栏 -->
+        <aside class="account-side">
+          <div class="tf-card account-user-card">
+            <div class="au-avatar" id="au-avatar"></div>
+            <div class="au-name" id="au-name">—</div>
+            <div class="au-meta" id="au-meta"></div>
+            <nav class="account-nav">
+              <a href="javascript:void(0)" class="active" data-panel="profile">👤 我的资料</a>
+              <a href="javascript:void(0)" data-panel="reservations">📅 我的预约</a>
+              <a href="javascript:void(0)" data-panel="favorites">⭐ 我的收藏</a>
+              <a href="javascript:void(0)" data-panel="likes">❤️ 我的点赞</a>
+              <a href="javascript:void(0)" data-panel="comments">💬 我的评论</a>
+              <a href="javascript:void(0)" data-panel="posts">📝 我的帖子</a>
+            </nav>
+          </div>
+        </aside>
+
+        <!-- 主区域 -->
+        <main class="account-main">
+          <!-- 资料 -->
+          <section class="account-panel active" id="panel-profile">
+            <div class="tf-card">
+              <h2 style="font-family:var(--font-serif,'Noto Serif SC',serif);font-size:20px;color:#1a3a2a;margin:0 0 20px;">我的资料</h2>
+              <div class="profile-form">
+                <div class="auth-field">
+                  <label>用户名</label>
+                  <input type="text" id="pf-username" disabled>
+                </div>
+                <div class="auth-field">
+                  <label>角色</label>
+                  <input type="text" id="pf-role" disabled>
+                </div>
+                <div class="auth-field">
+                  <label for="pf-phone">手机号</label>
+                  <input type="text" id="pf-phone" placeholder="11 位手机号">
+                  <div class="auth-error" id="pf-phone-error"></div>
+                </div>
+                <div class="auth-field">
+                  <label for="pf-email">邮箱</label>
+                  <input type="text" id="pf-email" placeholder="邮箱">
+                  <div class="auth-error" id="pf-email-error"></div>
+                </div>
+                <div class="auth-field">
+                  <label>注册时间</label>
+                  <input type="text" id="pf-created" disabled>
+                </div>
+                <button class="tf-btn tf-btn-primary" id="pf-save">保存修改</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- 预约 -->
+          <section class="account-panel" id="panel-reservations">
+            <div class="tf-card">
+              <h2 style="font-family:var(--font-serif,'Noto Serif SC',serif);font-size:20px;color:#1a3a2a;margin:0 0 20px;">我的预约</h2>
+              <div class="tf-list" id="res-list"></div>
+            </div>
+          </section>
+
+          <!-- 收藏 -->
+          <section class="account-panel" id="panel-favorites">
+            <div class="tf-card">
+              <h2 style="font-family:var(--font-serif,'Noto Serif SC',serif);font-size:20px;color:#1a3a2a;margin:0 0 20px;">我的收藏</h2>
+              <div class="tf-list" id="fav-list"></div>
+            </div>
+          </section>
+
+          <!-- 点赞 -->
+          <section class="account-panel" id="panel-likes">
+            <div class="tf-card">
+              <h2 style="font-family:var(--font-serif,'Noto Serif SC',serif);font-size:20px;color:#1a3a2a;margin:0 0 20px;">我的点赞</h2>
+              <div class="tf-list" id="like-list"></div>
+            </div>
+          </section>
+
+          <!-- 评论 -->
+          <section class="account-panel" id="panel-comments">
+            <div class="tf-card">
+              <h2 style="font-family:var(--font-serif,'Noto Serif SC',serif);font-size:20px;color:#1a3a2a;margin:0 0 20px;">我的评论</h2>
+              <div class="tf-list" id="cmt-list"></div>
+            </div>
+          </section>
+
+          <!-- 帖子 -->
+          <section class="account-panel" id="panel-posts">
+            <div class="tf-card">
+              <h2 style="font-family:var(--font-serif,'Noto Serif SC',serif);font-size:20px;color:#1a3a2a;margin:0 0 20px;">我的帖子</h2>
+              <div class="tf-list" id="post-list"></div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (!API.requireLogin()) return;
+      var H = window.tfHelpers;
+
+      // 侧边导航切换
+      document.querySelectorAll('.account-nav a').forEach(function (a) {
+        a.addEventListener('click', function () {
+          document.querySelectorAll('.account-nav a').forEach(function (x) { x.classList.remove('active'); });
+          a.classList.add('active');
+          document.querySelectorAll('.account-panel').forEach(function (p) { p.classList.remove('active'); });
+          document.getElementById('panel-' + a.dataset.panel).classList.add('active');
+        });
+      });
+
+      function renderUser(u) {
+        document.getElementById('au-avatar').innerHTML = H.avatarHtml(u, 64);
+        document.getElementById('au-name').textContent = u.username;
+        document.getElementById('au-meta').innerHTML =
+          (u.role === 'admin' ? '管理员' : '普通用户') + '<br>' +
+          (u.phone || '未填手机号') + '<br>' +
+          (u.email || '未填邮箱') + '<br>' +
+          '注册于 ' + H.fmtDate(u.createdAt).slice(0, 10);
+        document.getElementById('pf-username').value = u.username;
+        document.getElementById('pf-role').value = u.role === 'admin' ? '管理员' : '普通用户';
+        document.getElementById('pf-phone').value = u.phone || '';
+        document.getElementById('pf-email').value = u.email || '';
+        document.getElementById('pf-created').value = H.fmtDate(u.createdAt);
+      }
+
+      // 加载用户资料
+      API.get('/auth/me').then(function (data) {
+        renderUser(data.user);
+      }).catch(function (err) { toast(err.message, 'error'); });
+
+      // 保存资料
+      document.getElementById('pf-save').addEventListener('click', function () {
+        var phone = document.getElementById('pf-phone').value.trim();
+        var email = document.getElementById('pf-email').value.trim();
+        var errPhone = document.getElementById('pf-phone-error');
+        var errEmail = document.getElementById('pf-email-error');
+        errPhone.textContent = ''; errEmail.textContent = '';
+        var ok = true;
+        if (phone && !/^1[3-9]\d{9}$/.test(phone)) { errPhone.textContent = '手机号格式不正确'; ok = false; }
+        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { errEmail.textContent = '邮箱格式不正确'; ok = false; }
+        if (!ok) return;
+        API.put('/auth/profile', { phone: phone, email: email }).then(function (data) {
+          API.setCurrentUser(data.user);
+          renderUser(data.user);
+          toast('资料已更新', 'success');
+        }).catch(function (err) { toast(err.message, 'error'); });
+      });
+
+      // 加载汇总数据
+      var nameOf = {};
+      Promise.all([API.get('/scenic'), API.get('/restaurants'), API.get('/posts')])
+        .then(function (results) {
+          results[0].forEach(function (s) { nameOf['scenic:' + s.id] = s.name; });
+          results[1].forEach(function (r) { nameOf['restaurant:' + r.id] = r.name; });
+          results[2].forEach(function (p) { nameOf['post:' + p.id] = p.title; });
+          return API.get('/me/summary');
+        })
+        .then(function (sum) {
+          renderReservations(sum.reservations);
+          renderInteractions('fav-list', sum.favorites);
+          renderInteractions('like-list', sum.likes);
+          renderComments(sum.comments);
+          renderPosts(sum.posts);
+        })
+        .catch(function (err) { toast(err.message, 'error'); });
+
+      function targetName(item) {
+        return item.targetName || nameOf[item.targetType + ':' + item.targetId] || (item.targetType + ' #' + item.targetId);
+      }
+      function targetLink(item) {
+        if (item.targetType === 'scenic') return 'scenic.html';
+        if (item.targetType === 'restaurant') return 'restaurant.html';
+        if (item.targetType === 'post') return 'community.html?id=' + item.targetId;
+        return '#';
+      }
+
+      function renderReservations(list) {
+        var el = document.getElementById('res-list');
+        if (!list.length) { el.innerHTML = '<div class="tf-empty">暂无预约记录</div>'; return; }
+        el.innerHTML = list.map(function (r) {
+          return `<div class="tf-list-item">
+            ${r.targetImage ? `<img class="li-img" src="${H.esc(r.targetImage)}" onerror="this.style.display='none'">` : ''}
+            <div class="li-main">
+              <div class="li-title">${H.esc(r.targetName)} <span class="tf-badge ${r.status}">${H.reservationStatus(r.status)}</span></div>
+              <div class="li-desc">${r.type === 'scenic' ? '景点' : '餐厅'} · ${H.esc(r.date)} ${H.esc(r.timeSlot)} · ${r.people} 人 · 共 ¥${r.totalPrice}${r.checkedIn ? ' · 已签到' : ''}</div>
+            </div>
+            <div class="li-actions">
+              ${(r.status === 'pending' || r.status === 'confirmed') && !r.checkedIn ? `<button class="tf-btn tf-btn-outline tf-btn-small res-cancel" data-id="${r.id}">取消预约</button>` : ''}
+            </div>
+          </div>`;
+        }).join('');
+        el.querySelectorAll('.res-cancel').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            if (!confirm('确定取消这条预约吗？')) return;
+            API.put('/reservations/' + btn.dataset.id + '/cancel', {}).then(function () {
+              toast('已取消', 'success');
+              location.reload();
+            }).catch(function (err) { toast(err.message, 'error'); });
+          });
+        });
+      }
+
+      function renderInteractions(id, list) {
+        var el = document.getElementById(id);
+        if (!list.length) { el.innerHTML = '<div class="tf-empty">暂无记录</div>'; return; }
+        el.innerHTML = list.map(function (item) {
+          var link = targetLink(item);
+          return `<a class="tf-list-item" href="${link}" style="text-decoration:none;">
+            <div class="li-main">
+              <div class="li-title">${H.esc(targetName(item))}</div>
+              <div class="li-desc">${H.fmtDate(item.createdAt)}</div>
+            </div>
+          </a>`;
+        }).join('');
+      }
+
+      function renderComments(list) {
+        var el = document.getElementById('cmt-list');
+        if (!list.length) { el.innerHTML = '<div class="tf-empty">暂无评论</div>'; return; }
+        el.innerHTML = list.map(function (c) {
+          return `<div class="tf-list-item">
+            <div class="li-main">
+              <div class="li-title">${H.esc(c.content)}</div>
+              <div class="li-desc">${H.fmtDate(c.createdAt)}</div>
+            </div>
+            <div class="li-actions">
+              <button class="tf-btn tf-btn-danger tf-btn-small cmt-del" data-id="${c.id}">删除</button>
+            </div>
+          </div>`;
+        }).join('');
+        el.querySelectorAll('.cmt-del').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            if (!confirm('确定删除这条评论吗？')) return;
+            API.del('/comments/' + btn.dataset.id).then(function () {
+              toast('已删除', 'success');
+              location.reload();
+            }).catch(function (err) { toast(err.message, 'error'); });
+          });
+        });
+      }
+
+      function renderPosts(list) {
+        var el = document.getElementById('post-list');
+        if (!list.length) { el.innerHTML = '<div class="tf-empty">你还没有发过帖子，去社区看看吧</div>'; return; }
+        el.innerHTML = list.map(function (p) {
+          var st = H.postStatus(p.status);
+          var badge = p.status === 'published' ? 'published' : p.status;
+          return `<div class="tf-list-item">
+            <div class="li-main">
+              <div class="li-title">${H.esc(p.title)} <span class="tf-badge ${badge}">${st}</span></div>
+              <div class="li-desc">${H.fmtDate(p.createdAt)} · 浏览 ${p.viewCount || 0}${p.status === 'rejected' && p.rejectReason ? ' · 驳回原因：' + H.esc(p.rejectReason) : ''}</div>
+            </div>
+            <div class="li-actions">
+              ${p.status !== 'published' ? `<a class="tf-btn tf-btn-outline tf-btn-small" href="community.html?edit=${p.id}">编辑</a>` : ''}
+              <button class="tf-btn tf-btn-danger tf-btn-small post-del" data-id="${p.id}">删除</button>
+            </div>
+          </div>`;
+        }).join('');
+        el.querySelectorAll('.post-del').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            if (!confirm('确定删除这篇帖子吗？')) return;
+            API.del('/posts/' + btn.dataset.id).then(function () {
+              toast('已删除', 'success');
+              location.reload();
+            }).catch(function (err) { toast(err.message, 'error'); });
+          });
+        });
+      }
+    });
+  </script>
+</body>
+</html>

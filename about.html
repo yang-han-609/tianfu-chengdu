@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>关于成都 - 天府成都旅游网</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/about.css">
+  <link rel="stylesheet" href="css/user.css">
+</head>
+<body>
+  <div class="top-ad">
+    <span>🌼 成都欢迎您 | 2026成都国际马拉松火热报名中</span>
+    <button class="close-btn">&times;</button>
+  </div>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <img src="public/images/logo/logo.png" alt="天府成都" class="logo-icon">
+        <div class="logo-text">天府成都</div>
+      </a>
+      
+      <div class="nav-links">
+        <a href="index.html">首页</a>
+        <a href="scenic.html">景点</a>
+        <a href="food.html">美食</a>
+        <a href="culture.html">文化</a>
+        <a href="about.html" class="active">关于成都</a>
+        <a href="contact.html">联系我们</a>
+      </div>
+      
+      <div class="nav-right">
+        <div class="search-box">
+          <div class="search-wrapper">
+            <input type="text" id="global-search" placeholder="搜索景点或地址...">
+            <button id="global-search-btn">🔍</button>
+          </div>
+        </div>
+        
+        <div id="user-area"></div>
+        
+        <button class="menu-toggle">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="about-page">
+    <div class="page-hero">
+      <div class="hero-content">
+        <h1>关于成都</h1>
+        <div class="typing-text" id="typing-text"></div>
+        <p>成都，这座拥有两千多年历史的文化名城，正以崭新的姿态展现在世界面前。</p>
+      </div>
+    </div>
+
+    <div class="about-content">
+      <div class="about-section">
+        <h2>城市简介</h2>
+        <div class="intro-section">
+          <div class="intro-image">
+            <img src="public/images/banner/banner1.jpg" alt="成都城市全景">
+          </div>
+          <div class="intro-text">
+            <span class="highlight">成都，简称"蓉"，别称蓉城、锦城，是四川省省会、副省级市、特大城市。</span>
+            <p>成都位于中国西南地区、四川盆地西部，是国务院批复确定的中国西部地区重要的中心城市，国家重要的高新技术产业基地、商贸物流中心和综合交通枢纽。</p>
+            <p>成都是首批国家历史文化名城、中国最佳旅游城市和世界优秀旅游目的地，联合国教科文组织授予成都"世界美食之都"称号。</p>
+            <p>作为古蜀文明发祥地，成都拥有都江堰、武侯祠、杜甫草堂、金沙遗址等众多名胜古迹和人文景观。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-section">
+        <h2>发展指标</h2>
+        <div class="progress-section">
+          <div class="progress-item">
+            <div class="progress-header">
+              <span>经济发展水平</span>
+              <span class="percentage">92%</span>
+            </div>
+            <div class="progress-bar-wrapper">
+              <div class="progress-bar" data-width="92%"></div>
+            </div>
+          </div>
+          
+          <div class="progress-item">
+            <div class="progress-header">
+              <span>文化软实力</span>
+              <span class="percentage">95%</span>
+            </div>
+            <div class="progress-bar-wrapper">
+              <div class="progress-bar" data-width="95%"></div>
+            </div>
+          </div>
+          
+          <div class="progress-item">
+            <div class="progress-header">
+              <span>生态环境质量</span>
+              <span class="percentage">88%</span>
+            </div>
+            <div class="progress-bar-wrapper">
+              <div class="progress-bar" data-width="88%"></div>
+            </div>
+          </div>
+          
+          <div class="progress-item">
+            <div class="progress-header">
+              <span>旅游吸引力</span>
+              <span class="percentage">98%</span>
+            </div>
+            <div class="progress-bar-wrapper">
+              <div class="progress-bar" data-width="98%"></div>
+            </div>
+          </div>
+          
+          <div class="progress-item">
+            <div class="progress-header">
+              <span>交通便利程度</span>
+              <span class="percentage">94%</span>
+            </div>
+            <div class="progress-bar-wrapper">
+              <div class="progress-bar" data-width="94%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-section">
+        <h2>城市数据</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">🏙️</div>
+            <div class="stat-value" data-target="14335">0</div>
+            <div class="stat-label">平方公里面积</div>
+          </div>
+          
+          <div class="stat-card">
+            <div class="stat-icon">👥</div>
+            <div class="stat-value" data-target="2126">0</div>
+            <div class="stat-label">万常住人口</div>
+          </div>
+          
+          <div class="stat-card">
+            <div class="stat-icon">💵</div>
+            <div class="stat-value" data-target="20818">0</div>
+            <div class="stat-label">亿元GDP总量</div>
+          </div>
+          
+          <div class="stat-card">
+            <div class="stat-icon">📚</div>
+            <div class="stat-value" data-target="63">0</div>
+            <div class="stat-label">所高等院校</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-section">
+        <h2>城市特色</h2>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">🐼</div>
+            <h3>大熊猫故乡</h3>
+            <p>成都大熊猫繁育研究基地是全球最大的大熊猫保护中心，大熊猫已成为成都的城市名片。</p>
+          </div>
+          
+          <div class="feature-card">
+            <div class="feature-icon">🍲</div>
+            <h3>美食天堂</h3>
+            <p>成都是联合国教科文组织认证的"世界美食之都"，川菜、火锅、小吃闻名天下。</p>
+          </div>
+          
+          <div class="feature-card">
+            <div class="feature-icon">🍵</div>
+            <h3>慢生活之都</h3>
+            <p>成都人悠闲的生活态度闻名全国，茶馆文化、麻将文化体现了这座城市的独特魅力。</p>
+          </div>
+          
+          <div class="feature-card">
+            <div class="feature-icon">🏛️</div>
+            <h3>历史文化名城</h3>
+            <p>两千多年的建城史，丰富的历史遗迹和文化遗产，让成都充满了浓厚的文化底蕴。</p>
+          </div>
+          
+          <div class="feature-card">
+            <div class="feature-icon">🚄</div>
+            <h3>交通枢纽</h3>
+            <p>成都拥有双国际机场，高铁网络四通八达，是中国西部地区重要的交通枢纽。</p>
+          </div>
+          
+          <div class="feature-card">
+            <div class="feature-icon">💡</div>
+            <h3>创新之城</h3>
+            <p>成都正在打造西部（成都）科学城，科技创新能力不断提升，成为新经济发展的热土。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-section">
+        <div class="chengdu-gallery">
+          <div class="chengdu-gallery-image-layer" id="chengdu-image-mosaic"></div>
+          <div class="chengdu-gallery-overlay"></div>
+          <div class="chengdu-gallery-content">
+            <div class="chengdu-cutout-wrap">
+              <h1 class="chengdu-cutout-title">成都</h1>
+            </div>
+            <div class="chengdu-gallery-subtitle">城市画廊 · City Gallery</div>
+            <div class="chengdu-gallery-desc">山水人文 · 烟火人间 · 一座来了就不想走的城市</div>
+          </div>
+          <div class="chengdu-gallery-grid" id="chengdu-gallery-grid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-section">
+        <h3>关于我们</h3>
+        <p>成都旅游官方网站，为您提供最全面的成都旅游信息。</p>
+      </div>
+      
+      <div class="footer-section">
+        <h3>快速链接</h3>
+        <ul>
+          <li><a href="index.html">首页</a></li>
+          <li><a href="scenic.html">景点</a></li>
+          <li><a href="food.html">美食</a></li>
+          <li><a href="culture.html">文化</a></li>
+          <li><a href="about.html">关于成都</a></li>
+          <li><a href="contact.html">联系我们</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h3>联系方式</h3>
+        <ul class="contact-info">
+          <li>📞 400-000-0000</li>
+          <li>📧 service@chengdu.com</li>
+          <li>📍 成都市锦江区春熙路</li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h3>关注我们</h3>
+        <div class="social-links">
+          <a href="#" title="微信">💬</a>
+          <a href="#" title="微博">📱</a>
+          <a href="#" title="抖音">🎵</a>
+          <a href="#" title="小红书">📕</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      © 2026 天府成都旅游网 版权所有 | 蜀ICP备12345678号
+    </div>
+  </footer>
+
+  <button class="back-to-top">↑</button>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/gesture.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      initTypingEffect('#typing-text', '一座来了就不想走的城市', 100);
+      
+      const progressBars = document.querySelectorAll('.progress-bar');
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            progressBars.forEach(function(bar) {
+              bar.style.width = bar.dataset.width;
+            });
+            observer.disconnect();
+          }
+        });
+      }, { threshold: 0.3 });
+      
+      const progressSection = document.querySelector('.progress-section');
+      if (progressSection) {
+        observer.observe(progressSection);
+      }
+      
+      const statValues = document.querySelectorAll('.stat-value');
+      const statObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting && !entry.target.classList.contains('counted')) {
+            entry.target.classList.add('counted');
+            const target = parseInt(entry.target.dataset.target);
+            const duration = 2000;
+            const steps = 60;
+            const increment = target / steps;
+            let current = 0;
+            
+            const timer = setInterval(function() {
+              current += increment;
+              if (current >= target) {
+                entry.target.textContent = target.toLocaleString();
+                clearInterval(timer);
+              } else {
+                entry.target.textContent = Math.floor(current).toLocaleString();
+              }
+            }, duration / steps);
+          }
+        });
+      }, { threshold: 0.3 });
+      
+      statValues.forEach(function(stat) {
+        statObserver.observe(stat);
+      });
+
+      const imagePool = [
+        'public/images/banner/banner1.jpg',
+        'public/images/banner/banner2.jpg',
+        'public/images/banner/banner3.jpg',
+        'public/images/banner/banner4.jpg',
+        'public/images/scenic/kuanzhaixiangzi jd.jpg',
+        'public/images/scenic/dujiangyan.jpg',
+        'public/images/scenic/qingchenshan.jpg',
+        'public/images/scenic/jinli.jpg',
+        'public/images/scenic/fanyujidi.jpg',
+        'public/images/scenic/wuhouci.jpg',
+        'public/images/scenic/tianfusquare.jpg',
+        'public/images/scenic/xilingxueshan.jpg',
+        'public/images/scenic/chengdeIFS.jpg',
+        'public/images/scenic/taiguli.jpg',
+        'public/images/scenic/cehngdu339.jpg',
+        'public/images/scenic/huanqiuzhongxing.jpg',
+        'public/images/scenic/chengduhuanlige.jpg',
+        'public/images/scenic/guosetianxiang.jpg',
+        'public/images/scenic/nanhumenghuandao.jpg',
+        'public/images/scenic/chengduhaichangjidihaiyangleyuan.jpg',
+        'public/images/scenic/chengdurongchuangwenluguan.jpg',
+        'public/images/scenic/dufucaotang.jpg',
+        'public/images/scenic/qingyanggong.jpg',
+        'public/images/scenic/wenshuyuan.jpg',
+        'public/images/scenic/dacisi.jpg',
+        'public/images/scenic/tiantaishan.jpg',
+        'public/images/scenic/jiulonggou.jpg',
+        'public/images/scenic/longchiguojiasenlingongyuan.jpg',
+        'public/images/food/hotpot.jpg',
+        'public/images/food/dandan.jpg',
+        'public/images/food/mapo.jpg',
+        'public/images/food/sandapao.jpg',
+        'public/images/food/chuanchuan.jpg',
+        'public/images/food/longchaoshou.jpg',
+        'public/images/food/huiguorou.jpg',
+        'public/images/food/bingfen.jpg',
+        'public/images/food/fuqifeipian.jpg',
+        'public/images/food/zhongshuijiao.jpg',
+        'public/images/food/malahuoguo.jpg',
+        'public/images/food/fanqiehuoguo.jpg',
+        'public/images/food/juntanghuoguo.jpg',
+        'public/images/food/xianqieniurou.jpg',
+        'public/images/food/shucaipinpan.jpg',
+        'public/images/food/gongbaojiding.jpg',
+        'public/images/food/suancaiyu.jpg',
+        'public/images/food/laziji.jpg',
+        'public/images/food/liangmian.jpg',
+        'public/images/food/fuqifeipain.jpg',
+        'public/images/food/malachuanchuan.jpg',
+        'public/images/food/niurouchuanchuan.jpg',
+        'public/images/food/shucaichuanchuan.jpg',
+        'public/images/food/yuwenchuanchuan.jpg',
+        'public/images/food/doufuchuanchuan.jpg',
+        'public/images/food/junguchuanchuan.jpg',
+        'public/images/food/lianggao.jpg',
+        'public/images/food/yuyuan.jpg',
+        'public/images/food/zhimagao.jpg',
+        'public/images/food/xianguoshala.jpg',
+        'public/images/food/yaxuedoufu.jpg',
+        'public/images/culture/opera.jpg',
+        'public/images/culture/teahouse.jpg',
+        'public/images/culture/shuxiu.jpg',
+        'public/images/culture/art.jpg',
+        'public/images/culture/qin.jpg',
+        'public/images/culture/dujingyan.jpg',
+        'public/images/culture/sanguo.jpg',
+        'public/images/culture/tang.jpg',
+        'public/images/culture/chuanjubianliangbiaoyan.jpg',
+        'public/images/culture/chuanjutuhuo.jpg',
+        'public/images/culture/chuanjutiyanguan.jpg',
+        'public/images/culture/chuanjuchangqiangyishu.jpg',
+        'public/images/culture/chuanjugundeng.jpg',
+        'public/images/culture/jinjiangjuchang.jpg',
+        'public/images/culture/huanjumingjiayujumu.jpg',
+        'public/images/culture/chengduchaguanwenhua.jpg',
+        'public/images/culture/changzuihuchayi.jpg',
+        'public/images/culture/mengdingshancha.jpg',
+        'public/images/culture/gaiwancha.jpg',
+        'public/images/culture/chaguancaier.jpg',
+        'public/images/culture/qingchengshancha.jpg',
+        'public/images/culture/chayibiaoyan.jpg',
+        'public/images/culture/hemingchagua.jpg',
+        'public/images/culture/chanjufushiyutoushi.jpg',
+        'public/images/culture/shuxiuyishu.jpg',
+        'public/images/culture/shuxiuchuancheng.jpg',
+        'public/images/culture/shuxiuxiongmao.jpg',
+        'public/images/culture/shuxiuliyu.jpg',
+        'public/images/culture/shuxiuhualiao.jpg',
+        'public/images/culture/shuxiugongfangtiyan.jpg',
+        'public/images/culture/shuxiudaxingbihua.jpg',
+        'public/images/culture/daxiongmaobaohu.jpg',
+        'public/images/culture/xiongmaowenhua.jpg',
+        'public/images/culture/xiongmaowaijiao.jpg',
+        'public/images/culture/xiongmaobowuguan.jpg',
+        'public/images/culture/xiongmaogu.jpg',
+        'public/images/culture/xiongmaota.jpg',
+        'public/images/culture/xiongmaowenchuang.jpg',
+        'public/images/culture/xiongmaokexueyanjiu.jpg'
+      ];
+
+      function shuffleArray(arr) {
+        const array = arr.slice();
+        for (let i = array.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [array[i], array[j]] = [array[j], array[i]];
+        }
+        return array;
+      }
+
+      const mosaicEl = document.getElementById('chengdu-image-mosaic');
+      if (mosaicEl) {
+        const mosaicImages = shuffleArray(imagePool).slice(0, 20);
+        let mosaicHTML = '';
+        for (let i = 0; i < mosaicImages.length; i++) {
+          mosaicHTML += '<div class="chengdu-mosaic-cell" style="background-image: url(\'' + mosaicImages[i] + '\');"></div>';
+        }
+        mosaicEl.innerHTML = mosaicHTML;
+      }
+
+      const galleryGrid = document.getElementById('chengdu-gallery-grid');
+      if (galleryGrid) {
+        const galleryImages = shuffleArray(imagePool).slice(0, 18);
+        let galleryHTML = '';
+        const sizePattern = [
+          'large', 'small', 'small', 'medium', 'tall', 'small',
+          'small', 'wide', 'small', 'large', 'small', 'medium',
+          'small', 'tall', 'small', 'wide', 'small', 'small'
+        ];
+        for (let i = 0; i < galleryImages.length; i++) {
+          const size = sizePattern[i] || 'small';
+          galleryHTML += '<div class="chengdu-gallery-cell chengdu-size-' + size + '">';
+          galleryHTML += '<img src="' + galleryImages[i] + '" alt="成都风光 ' + (i + 1) + '" loading="lazy">';
+          galleryHTML += '</div>';
+        }
+        galleryGrid.innerHTML = galleryHTML;
+      }
+    });
+  </script>
+</body>
+</html>

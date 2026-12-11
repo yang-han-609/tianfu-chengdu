@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>管理后台 - 天府成都旅游网</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/user.css">
+</head>
+<body class="admin-page">
+  <header class="admin-header">
+    <h1>⚙️ 天府成都 · 管理后台</h1>
+    <div class="ah-right">
+      <span id="ah-user"></span>
+      <a href="index.html">← 返回前台</a>
+    </div>
+  </header>
+
+  <div class="admin-layout">
+    <nav class="admin-nav" id="admin-nav">
+      <a href="javascript:void(0)" class="active" data-tab="stats">📊 数据概览</a>
+      <a href="javascript:void(0)" data-tab="posts">📝 帖子审核</a>
+      <a href="javascript:void(0)" data-tab="comments">💬 评论管理</a>
+      <a href="javascript:void(0)" data-tab="reservations">📅 预约管理</a>
+      <a href="javascript:void(0)" data-tab="announcements">📢 公告管理</a>
+      <a href="javascript:void(0)" data-tab="users">👥 成员管理</a>
+      <a href="javascript:void(0)" data-tab="recommendations">⭐ 推荐管理</a>
+      <a href="javascript:void(0)" data-tab="scenic">🏔️ 景点管理</a>
+      <a href="javascript:void(0)" data-tab="restaurants">🍽️ 餐厅管理</a>
+    </nav>
+
+    <main class="admin-main">
+      <!-- 数据概览 -->
+      <section class="admin-panel active" id="panel-stats">
+        <div class="admin-stats" id="stats-cards"></div>
+        <div class="admin-chart">
+          <h3 style="margin:0 0 14px;font-size:15px;color:#1a3a2a;">今日人流 / 交通走势（模拟数据）</h3>
+          <div id="daily-chart"></div>
+        </div>
+        <div class="admin-chart">
+          <h3 style="margin:0 0 6px;font-size:15px;color:#1a3a2a;">实时人流密度 / 交通拥挤度</h3>
+          <div style="font-size:12px;color:#999;margin-bottom:12px;" id="stats-now-time"></div>
+          <div id="now-stats"></div>
+        </div>
+      </section>
+
+      <!-- 帖子审核 -->
+      <section class="admin-panel" id="panel-posts">
+        <div class="admin-toolbar">
+          <select id="post-filter">
+            <option value="all">全部状态</option>
+            <option value="pending">待审核</option>
+            <option value="published">已发布</option>
+            <option value="rejected">已驳回</option>
+          </select>
+          <button class="tf-btn tf-btn-outline tf-btn-small" id="post-reload">刷新</button>
+        </div>
+        <div id="posts-table"></div>
+      </section>
+
+      <!-- 评论管理 -->
+      <section class="admin-panel" id="panel-comments">
+        <div class="admin-toolbar">
+          <button class="tf-btn tf-btn-outline tf-btn-small" id="comment-reload">刷新</button>
+        </div>
+        <div id="comments-table"></div>
+      </section>
+
+      <!-- 预约管理 -->
+      <section class="admin-panel" id="panel-reservations">
+        <div class="admin-toolbar">
+          <select id="res-filter">
+            <option value="all">全部状态</option>
+            <option value="pending">待确认</option>
+            <option value="confirmed">已确认</option>
+            <option value="cancelled">已取消</option>
+            <option value="completed">已完成</option>
+          </select>
+          <button class="tf-btn tf-btn-outline tf-btn-small" id="res-reload">刷新</button>
+        </div>
+        <div id="res-table"></div>
+      </section>
+
+      <!-- 公告管理 -->
+      <section class="admin-panel" id="panel-announcements">
+        <div class="admin-toolbar">
+          <button class="tf-btn tf-btn-primary tf-btn-small" id="ann-add">+ 新增公告</button>
+        </div>
+        <div class="admin-form" id="ann-form" style="display:none;">
+          <h3 style="margin:0 0 14px;font-size:16px;color:#1a3a2a;" id="ann-form-title">新增公告</h3>
+          <div class="auth-field"><label>标题</label><input type="text" id="ann-title"></div>
+          <div class="auth-field"><label>内容</label><textarea id="ann-content" rows="3"></textarea></div>
+          <div class="auth-field" style="display:flex;gap:20px;">
+            <label style="display:flex;align-items:center;gap:6px;"><input type="checkbox" id="ann-top"> 置顶</label>
+            <label style="display:flex;align-items:center;gap:6px;"><input type="checkbox" id="ann-pub" checked> 发布</label>
+          </div>
+          <button class="tf-btn tf-btn-primary tf-btn-small" id="ann-save">保存</button>
+          <button class="tf-btn tf-btn-outline tf-btn-small" id="ann-cancel">取消</button>
+        </div>
+        <div id="ann-table" style="margin-top:14px;"></div>
+      </section>
+
+      <!-- 成员管理 -->
+      <section class="admin-panel" id="panel-users">
+        <div class="admin-toolbar">
+          <input type="text" id="user-search" placeholder="搜索用户名 / 手机 / 邮箱">
+          <button class="tf-btn tf-btn-outline tf-btn-small" id="user-reload">刷新</button>
+        </div>
+        <div id="users-table"></div>
+      </section>
+
+      <!-- 推荐管理 -->
+      <section class="admin-panel" id="panel-recommendations">
+        <div class="admin-toolbar">
+          <button class="tf-btn tf-btn-primary tf-btn-small" id="rec-add">+ 新增推荐</button>
+        </div>
+        <div class="admin-form" id="rec-form" style="display:none;">
+          <h3 style="margin:0 0 14px;font-size:16px;color:#1a3a2a;" id="rec-form-title">新增推荐</h3>
+          <div class="auth-field"><label>标题</label><input type="text" id="rec-title"></div>
+          <div class="auth-field"><label>副标题</label><input type="text" id="rec-subtitle"></div>
+          <div class="auth-field"><label>图片路径</label><input type="text" id="rec-image" placeholder="如 public/images/scenic/fanyujidi.jpg"></div>
+          <div class="auth-field"><label>链接页面</label>
+            <select id="rec-link">
+              <option value="index.html">首页</option>
+              <option value="scenic.html">景点页</option>
+              <option value="food.html">美食页</option>
+              <option value="culture.html">文化页</option>
+              <option value="restaurant.html">餐厅页</option>
+            </select>
+          </div>
+          <div class="auth-field"><label>定位到具体卡片（可选）</label>
+            <select id="rec-target-page">
+              <option value="">不定位（仅跳转页面）</option>
+              <option value="scenic">景点卡片</option>
+              <option value="restaurant">餐厅卡片</option>
+            </select>
+            <input type="number" id="rec-target-id" placeholder="目标 ID" min="1" style="margin-top:6px;">
+            <div style="font-size:11px;color:#999;margin-top:4px;">填目标 ID 后，点击推荐会跳转到对应页面并自动滚动定位到该卡片</div>
+          </div>
+          <div class="auth-field"><label>排序（数字越小越靠前）</label><input type="number" id="rec-sort" value="1"></div>
+          <div class="auth-field"><label style="display:flex;align-items:center;gap:6px;"><input type="checkbox" id="rec-enabled" checked> 启用</label></div>
+          <button class="tf-btn tf-btn-primary tf-btn-small" id="rec-save">保存</button>
+          <button class="tf-btn tf-btn-outline tf-btn-small" id="rec-cancel">取消</button>
+        </div>
+        <div id="rec-table" style="margin-top:14px;"></div>
+      </section>
+
+      <!-- 景点管理 -->
+      <section class="admin-panel" id="panel-scenic">
+        <div class="admin-toolbar">
+          <button class="tf-btn tf-btn-primary tf-btn-small" id="scenic-add">+ 新增景点</button>
+        </div>
+        <div class="admin-form" id="scenic-form" style="display:none;">
+          <h3 style="margin:0 0 14px;font-size:16px;color:#1a3a2a;" id="scenic-form-title">新增景点</h3>
+          <div class="auth-field"><label>名称</label><input type="text" id="scenic-name"></div>
+          <div class="auth-field"><label>分类</label>
+            <select id="scenic-category">
+              <option value="ancient">历史古迹</option>
+              <option value="nature">自然风光</option>
+              <option value="modern">现代地标</option>
+              <option value="theme">主题乐园</option>
+            </select>
+          </div>
+          <div class="auth-field"><label>地址</label><input type="text" id="scenic-address"></div>
+          <div class="auth-field"><label>票价（元，免费填 0）</label><input type="number" id="scenic-price" value="0"></div>
+          <div class="auth-field"><label>评分（0-5）</label><input type="number" id="scenic-rating" step="0.1" value="4.5"></div>
+          <div class="auth-field"><label>营业时间</label><input type="text" id="scenic-open" placeholder="09:00-18:00"></div>
+          <div class="auth-field"><label>图片路径</label><input type="text" id="scenic-image" placeholder="public/images/scenic/xxx.jpg"></div>
+          <div class="auth-field"><label>描述</label><textarea id="scenic-desc" rows="3"></textarea></div>
+          <button class="tf-btn tf-btn-primary tf-btn-small" id="scenic-save">保存</button>
+          <button class="tf-btn tf-btn-outline tf-btn-small" id="scenic-cancel">取消</button>
+        </div>
+        <div id="scenic-table" style="margin-top:14px;"></div>
+      </section>
+
+      <!-- 餐厅管理 -->
+      <section class="admin-panel" id="panel-restaurants">
+        <div class="admin-toolbar">
+          <button class="tf-btn tf-btn-primary tf-btn-small" id="res-add">+ 新增餐厅</button>
+        </div>
+        <div class="admin-form" id="res-form" style="display:none;">
+          <h3 style="margin:0 0 14px;font-size:16px;color:#1a3a2a;" id="res-form-title">新增餐厅</h3>
+          <div class="auth-field"><label>名称</label><input type="text" id="res-name"></div>
+          <div class="auth-field"><label>分类</label><input type="text" id="res-category" placeholder="如 川菜/火锅/小吃"></div>
+          <div class="auth-field"><label>地址</label><input type="text" id="res-address"></div>
+          <div class="auth-field"><label>人均（元）</label><input type="number" id="res-price" value="50"></div>
+          <div class="auth-field"><label>评分（0-5）</label><input type="number" id="res-rating" step="0.1" value="4.5"></div>
+          <div class="auth-field"><label>营业时间</label><input type="text" id="res-open" placeholder="11:00-21:00"></div>
+          <div class="auth-field"><label>电话</label><input type="text" id="res-phone"></div>
+          <div class="auth-field"><label>图片路径</label><input type="text" id="res-image" placeholder="public/images/food/xxx.jpg"></div>
+          <div class="auth-field"><label>描述</label><textarea id="res-desc" rows="3"></textarea></div>
+          <button class="tf-btn tf-btn-primary tf-btn-small" id="res-save">保存</button>
+          <button class="tf-btn tf-btn-outline tf-btn-small" id="res-cancel">取消</button>
+        </div>
+        <div id="res-table-list" style="margin-top:14px;"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var H = window.tfHelpers;
+
+      // 权限检查
+      if (!API.requireLogin()) return;
+      if (!API.isAdmin()) { toast('需要管理员权限', 'error'); setTimeout(function () { window.location.href = 'index.html'; }, 800); return; }
+
+      var u = API.getCurrentUser();
+      document.getElementById('ah-user').textContent = '👤 ' + u.username;
+
+      // tab 切换
+      document.querySelectorAll('#admin-nav a').forEach(function (a) {
+        a.addEventListener('click', function () {
+          document.querySelectorAll('#admin-nav a').forEach(function (x) { x.classList.remove('active'); });
+          a.classList.add('active');
+          document.querySelectorAll('.admin-panel').forEach(function (p) { p.classList.remove('active'); });
+          document.getElementById('panel-' + a.dataset.tab).classList.add('active');
+        });
+      });
+
+      /* ========== 通用表单控制 ========== */
+      function bindForm(formId, saveBtnId, cancelBtnId, onSave, onCancel) {
+        var form = document.getElementById(formId);
+        document.getElementById(cancelBtnId).addEventListener('click', function () { form.style.display = 'none'; onCancel && onCancel(); });
+        document.getElementById(saveBtnId).addEventListener('click', onSave);
+      }
+
+      /* ========== 1. 数据概览 ========== */
+      function loadStats() {
+        API.get('/admin/stats/summary').then(function (s) {
+          var items = [
+            ['👥', s.users, '注册用户'], ['⚙️', s.adminUsers, '管理员'],
+            ['🏔️', s.scenic, '景点'], ['🍽️', s.restaurants, '餐厅'],
+            ['📝', s.posts, '帖子（待审 ' + s.pendingPosts + '）'], ['📅', s.reservations, '预约（待确认 ' + s.pendingReservations + '）'],
+            ['💬', s.comments, '评论'], ['📢', s.announcements, '公告']
+          ];
+          document.getElementById('stats-cards').innerHTML = items.map(function (i) {
+            return `<div class="admin-stat"><div class="as-value">${i[0]} ${i[1]}</div><div class="as-label">${i[2]}</div></div>`;
+          }).join('');
+        }).catch(function (e) { toast(e.message, 'error'); });
+
+        API.get('/stats/daily').then(function (d) {
+          var el = document.getElementById('daily-chart');
+          el.innerHTML = '<div style="display:flex;align-items:flex-end;gap:3px;height:150px;">' +
+            d.hours.map(function (h) {
+              return `<div title="${h.hour}时 人流${h.crowd}% 交通${h.traffic}%" style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;">
+                <div style="height:${h.crowd}%;background:#1a3a2a;border-radius:2px 2px 0 0;min-height:2px;"></div>
+                <div style="height:${h.traffic}%;background:#d4a853;border-radius:2px 2px 0 0;min-height:2px;margin-top:1px;"></div>
+              </div>`;
+            }).join('') + '</div>' +
+            '<div style="display:flex;justify-content:space-between;font-size:11px;color:#999;margin-top:6px;">' +
+            '<span>0时</span><span>6时</span><span>12时</span><span>18时</span><span>23时</span></div>' +
+            '<div style="margin-top:10px;font-size:12px;color:#666;">■ 人流密度（深绿）　■ 交通拥挤度（金色）</div>';
+        }).catch(function () {});
+
+        API.get('/stats/now').then(function (s) {
+          document.getElementById('stats-now-time').textContent = '⏰ 当前时间：' + s.time + '（每次刷新随机生成）';
+          document.getElementById('now-stats').innerHTML = s.spots.map(function (sp) {
+            var c = sp.crowd >= 75 ? '#c4412b' : sp.crowd >= 45 ? '#b0793a' : '#1a7a44';
+            var t = sp.traffic >= 75 ? '#c4412b' : sp.traffic >= 45 ? '#b0793a' : '#1a7a44';
+            return `<div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;font-size:13px;">
+              <span style="width:110px;color:#444;">${H.esc(sp.name)}</span>
+              <div style="flex:1;"><div class="bar-meter"><i style="width:${sp.crowd}%;background:${c};"></i></div></div>
+              <span style="width:52px;color:${c};font-weight:600;">人流 ${sp.crowd}%</span>
+              <div style="flex:1;"><div class="bar-meter"><i style="width:${sp.traffic}%;background:${t};"></i></div></div>
+              <span style="width:56px;color:${t};font-weight:600;">交通 ${sp.traffic}%</span>
+            </div>`;
+          }).join('');
+        }).catch(function () {});
+      }
+
+      /* ========== 2. 帖子审核 ========== */
+      function loadPosts(status) {
+        var q = status && status !== 'all' ? '?status=' + status : '';
+        API.get('/admin/posts' + q).then(function (list) {
+          var el = document.getElementById('posts-table');
+          if (!list.length) { el.innerHTML = '<div class="tf-empty">暂无帖子</div>'; return; }
+          el.innerHTML = `<table class="admin-table"><thead><tr><th>ID</th><th>作者</th><th>标题</th><th>内容</th><th>图片</th><th>状态</th><th>时间</th><th>操作</th></tr></thead><tbody>` +
+            list.map(function (p) {
+              return `<tr>
+                <td>${p.id}</td><td>${H.esc(p.username)}</td>
+                <td class="ellipsis" style="max-width:140px;font-weight:600;">${H.esc(p.title)}</td>
+                <td class="ellipsis" style="max-width:180px;">${H.esc(p.content)}</td>
+                <td>${p.image ? `<img class="ta-img" src="${H.esc(p.image)}">` : '—'}</td>
+                <td><span class="tf-badge ${p.status}">${H.postStatus(p.status)}</span>${p.rejectReason ? `<div style="font-size:11px;color:#c4412b;margin-top:3px;">${H.esc(p.rejectReason)}</div>` : ''}</td>
+                <td>${H.fmtDate(p.createdAt)}</td>
+                <td><div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  ${p.status !== 'published' ? `<button class="tf-btn tf-btn-primary tf-btn-small post-approve" data-id="${p.id}">通过</button>` : ''}
+                  ${p.status !== 'rejected' ? `<button class="tf-btn tf-btn-gold tf-btn-small post-reject" data-id="${p.id}">驳回</button>` : ''}
+                  <button class="tf-btn tf-btn-danger tf-btn-small post-del" data-id="${p.id}">删除</button>
+                </div></td>
+              </tr>`;
+            }).join('') + '</tbody></table>';
+
+          el.querySelectorAll('.post-approve').forEach(function (b) {
+            b.addEventListener('click', function () {
+              API.put('/admin/posts/' + b.dataset.id + '/review', { action: 'approve' }).then(function () { toast('已通过并发布', 'success'); loadPosts(document.getElementById('post-filter').value); }).catch(function (e) { toast(e.message, 'error'); });
+            });
+          });
+          el.querySelectorAll('.post-reject').forEach(function (b) {
+            b.addEventListener('click', function () {
+              var reason = prompt('请输入驳回原因：', '内容不符合社区规范');
+              if (reason === null) return;
+              API.put('/admin/posts/' + b.dataset.id + '/review', { action: 'reject', reason: reason }).then(function () { toast('已驳回', 'success'); loadPosts(document.getElementById('post-filter').value); }).catch(function (e) { toast(e.message, 'error'); });
+            });
+          });
+          el.querySelectorAll('.post-del').forEach(function (b) {
+            b.addEventListener('click', function () {
+              if (!confirm('确定删除该帖子及其评论吗？')) return;
+              API.del('/admin/posts/' + b.dataset.id).then(function () { toast('已删除', 'success'); loadPosts(document.getElementById('post-filter').value); }).catch(function (e) { toast(e.message, 'error'); });
+            });
+          });
+        }).catch(function (e) { toast(e.message, 'error'); });
+      }
+      document.getElementById('post-filter').addEventListener('change', function () { loadPosts(this.value); });
+      document.getElementById('post-reload').addEventListener('click', function () { loadPosts(document.getElementById('post-filter').value); });
+
+      /* ========== 3. 评论管理 ========== */
+      function loadComments() {
+        API.get('/admin/comments').then(function (list) {
+          var el = document.getElementById('comments-table');
+          if (!list.length) { el.innerHTML = '<div class="tf-empty">暂无评论</div>'; return; }
+          el.innerHTML = `<table class="admin-table"><thead><tr><th>ID</th><th>作者</th><th>内容</th><th>目标</th><th>时间</th><th>操作</th></tr></thead><tbody>` +
+            list.map(function (c) {
+              return `<tr><td>${c.id}</td><td>${H.esc(c.username)}</td>
+                <td class="ellipsis" style="max-width:280px;">${H.esc(c.content)}</td>
+                <td>${H.esc(c.targetType)} #${H.esc(c.targetId)}</td>
+                <td>${H.fmtDate(c.createdAt)}</td>
+                <td><button class="tf-btn tf-btn-danger tf-btn-small cmt-del" data-id="${c.id}">删除</button></td></tr>`;
+            }).join('') + '</tbody></table>';
+          el.querySelectorAll('.cmt-del').forEach(function (b) {
+            b.addEventListener('click', function () {
+              if (!confirm('确定删除该评论吗？')) return;
+              API.del('/admin/comments/' + b.dataset.id).then(function () { toast('已删除', 'success'); loadComments(); }).catch(function (e) { toast(e.message, 'error'); });
+            });
+          });
+        }).catch(function (e) { toast(e.message, 'error'); });
+      }
+      document.getElementById('comment-reload').addEventListener('click', loadComments);
+
+      /* ========== 4. 预约管理 ========== */
+      function loadReservations(status) {
+        var q = status && status !== 'all' ? '?status=' + status : '';
+        API.get('/admin/reservations' + q).then(function (list) {
+          var el = document.getElementById('res-table');
+          if (!list.length) { el.innerHTML = '<div class="tf-empty">暂无预约</div>'; return; }
+          el.innerHTML = `<table class="admin-table"><thead><tr><th>ID</th><th>用户</th><th>对象</th><th>类型</th><th>日期/时段</th><th>人数</th><th>金额</th><th>状态</th><th>操作</th></tr></thead><tbody>` +
+            list.map(function (r) {
+              return `<tr><td>${r.id}</td><td>${H.esc(r.username)}</td>
+                <td class="ellipsis" style="max-width:150px;">${H.esc(r.targetName)}</td>
+                <td>${r.type === 'scenic' ? '景点' : '餐厅'}</td>
+                <td>${H.esc(r.date)}<br>${H.esc(r.timeSlot)}</td>
+                <td>${r.people}</td><td>¥${r.totalPrice}</td>
+                <td><span class="tf-badge ${r.status}">${H.reservationStatus(r.status)}</span>${r.checkedIn ? '<div style="font-size:11px;color:#33589a;margin-top:3px;">已签到</div>' : ''}</td>
+                <td><div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  ${r.status === 'pending' ? `<button class="tf-btn tf-btn-primary tf-btn-small res-op" data-id="${r.id}" data-act="confirm">确认</button>` : ''}
+                  ${r.status !== 'cancelled' && !r.checkedIn ? `<button class="tf-btn tf-btn-gold tf-btn-small res-op" data-id="${r.id}" data-act="cancel">取消</button>` : ''}
+                  ${r.status !== 'cancelled' && !r.checkedIn ? `<button class="tf-btn tf-btn-outline tf-btn-small res-op" data-id="${r.id}" data-act="checkin">签到</button>` : ''}
+                </div></td></tr>`;
+            }).join('') + '</tbody></table>';
+          el.querySelectorAll('.res-op').forEach(function (b) {
+            b.addEventListener('click', function () {
+              var act = b.dataset.act;
+              var tip = act === 'confirm' ? '确认该预约？' : act === 'cancel' ? '取消该预约？' : '确认该预约已到场签到？';
+              if (!confirm(tip)) return;
+              API.put('/admin/reservations/' + b.dataset.id + '/status', { action: act }).then(function () { toast('操作成功', 'success'); loadReservations(document.getElementById('res-filter').value); }).catch(function (e) { toast(e.message, 'error'); });
+            });
+          });
+        }).catch(function (e) { toast(e.message, 'error'); });
+      }
+      document.getElementById('res-filter').addEventListener('change', function () { loadReservations(this.value); });
+      document.getElementById('res-reload').addEventListener('click', function () { loadReservations(document.getElementById('res-filter').value); });
+
+      /* ========== 5. 公告管理 ========== */
+      var annEditId = null;
+      function loadAnnouncements() {
+        API.get('/admin/announcements').then(function (list) {
+          var el = document.getElementById('ann-table');
+          if (!list.length) { el.innerHTML = '<div class="tf-empty">暂无公告</div>'; return; }
+          el.innerHTML = `<table class="admin-table"><thead><tr><th>ID</th><th>标题</th><th>内容</th><th>置顶</th><th>状态</th><th>时间</th><th>操作</th></tr></thead><tbody>` +
+            list.map(function (a) {
+              return `<tr><td>${a.id}</td>
+                <td class="ellipsis" style="max-width:150px;font-weight:600;">${H.esc(a.title)}</td>
+                <td class="td-multiline" style="max-width:280px;">${H.esc(a.content)}</td>
+                <td>${a.top ? '✅' : '—'}</td>
+                <td>${a.status === 'published' ? '<span class="tf-badge published">已发布</span>' : '<span class="tf-badge cancelled">隐藏</span>'}</td>
+                <td>${H.fmtDate(a.createdAt)}</td>
+                <td><div style="display:flex;gap:6px;">
+                  <button class="tf-btn tf-btn-outline tf-btn-small ann-edit" data-id="${a.id}">编辑</button>
+                  <button class="tf-btn tf-btn-gold tf-btn-small ann-toggle" data-id="${a.id}">${a.status === 'published' ? '隐藏' : '发布'}</button>
+                  <button class="tf-btn tf-btn-danger tf-btn-small ann-del" data-id="${a.id}">删除</button>
+                </div></td></tr>`;
+            }).join('') + '</tbody></table>';
+          el.querySelectorAll('.ann-edit').forEach(function (b) {
+            b.addEventListener('click', function () {
+              var a = list.find(function (x) { return String(x.id) === b.dataset.id; });
+              annEditId = a.id;
+              document.getElementById('ann-form-title').textContent = '编辑公告 #' + a.id;
+              document.getElementById('ann-title').value = a.title;
+              document.getElementById('ann-content').value = a.content;
+              document.getElementById('ann-top').checked = a.top;
+              document.getElementById('ann-pub').checked = a.status === 'published';
+              document.getElementById('ann-form').style.display = 'block';
+            });
+          });
+          el.querySelectorAll('.ann-toggle').forEach(function (b) {
+            b.addEventListener('click', function () {
+              var a = list.find(function (x) { return String(x.id) === b.dataset.id; });
+              API.put('/admin/announcements/' + a.id, { status: a.status === 'published' ? 'hidden' : 'published' }).then(function () { toast('已切换状态', 'success'); loadAnnouncements(); }).catch(function (e) { toast(e.message, 'error'); });
+            });
+          });
+          el.querySelectorAll('.ann-del').forEach(function (b) {
+            b.addEventListener('click', function () {
+              if (!confirm('确定删除该公告吗？')) return;
+              API.del('/admin/announcements/' + b.dataset.id).then(function () { toast('已删除', 'success'); loadAnnouncements(); }).catch(function (e) { toast(e.message, 'error'); });
+            });
+          });
+        }).catch(function (e) { toast(e.message, 'error'); });
+      }
+      document.getElementById('ann-add').addEventListener('click', function () {
+        annEditId = null;
+        document.getElementById('ann-form-title').textContent = '新增公告';
+        document.getElementById('ann-title').value = '';
+        document.getElementById('ann-content').value = '';
+        document.getElementById('ann-top').checked = false;
+        document.getElementById('ann-pub').checked = true;
+        document.getElementById('ann-form').style.display = 'block';
+      });
+      document.getElementById('ann-cancel').addEventListener('click', function () { document.getElementById('ann-form').style.display = 'none'; });
+      document.getElementById('ann-save').addEventListener('click', function () {
+        var title = document.getElementById('ann-title').value.trim();
+        var content = document.getElementById('ann-content').value.trim();
+        if (!title || !content) { toast('请填写标题和内容', 'warn'); return; }
+        var body = {
+          title: title, content: content,
+          top: document.getElementById('ann-top').checked,
+          status: document.getElementById('ann-pub').checked ? 'published' : 'hidden'
+        };
+        var req = annEditId ? API.put('/admin/announcements/' + annEditId, body) : API.post('/admin/announcements', body);
+        req.then(function () { toast('已保存', 'success'); document.getElementById('ann-form').style.display = 'none'; loadAnnouncements(); }).catch(function (e) { toast(e.message, 'error'); });
+      });
+
+      /* ========== 6. 成员管理 ========== */
+      function loadUsers(keyword) {
+        API.get('/admin/users').then(function (list) {
+          var kw = (keyword || '').toLowerCase();
+          if (kw) list = list.filter(function (x) { return (x.username || '').toLowerCase().indexOf(kw) >= 0 || (x.phone || '').indexOf(kw) >= 0 || (x.email || '').toLowerCase().indexOf(kw) >= 0; });
+          var el = document.getElementById('users-table');
+          if (!list.length) { el.innerHTML = '<div class="tf-empty">没有匹配的用户</div>'; return; }
+          el.innerHTML = `<table class="admin-table"><thead><tr><th>ID</th><th>用户</th><th>角色</th><th>手机 / 邮箱</th><th>状态</th><th>注册时间</th><th>操作</th></tr></thead><tbody>` +
+            list.map(function (x) {
+              return `<tr><td>${x.id}</td>
+                <td style="display:flex;align-items:center;gap:8px;">${H.avatarHtml(x, 30)}<b>${H.esc(x.username)}</b></td>
+                <td>${x.role === 'admin' ? '<span class="tf-badge confirmed">管理员</span>' : '<span class="tf-badge pending">用户</span>'}</td>
+                <td>${H.esc(x.phone || '—')} / ${H.esc(x.email || '—')}</td>
+                <td>${x.status === 'active' ? '<span style="color:#1a7a44;">正常</span>' : '<span style="color:#c4412b;">已禁用</span>'}</td>
+                <td>${H.fmtDate(x.createdAt).slice(0, 10)}</td>
+                <td><div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  ${x.role === 'user' ? `<button class="tf-btn tf-btn-outline tf-btn-small user-role" data-id="${x.id}" data-role="admin">设为管理员</button>` : ''}
+                  ${x.status === 'active' ? `<button class="tf-btn tf-btn-gold tf-btn-small user-status" data-id="${x.id}" data-status="disabled">禁用</button>` : `<button class="tf-btn tf-btn-primary tf-btn-small user-status" data-id="${x.id}" data-status="active">启用</button>`}
+                </div></td></tr>`;
+            }).join('') + '</tbody></table>';
+          el.querySelectorAll('.user-role').forEach(function (b) {
+            b.addEventListener('click', function () {
+              if (!confirm('确定将该用户设为管理员吗？')) return;
+              API.put('/admin/users/' + b.dataset.id, { role: 'admin' }).then(function () { toast('已设为管理员', 'success'); loadUsers(document.getElementById('user-search').value); }).catch(function (e) { toast(e.message, 'error'); });
+            });
+          });
+          el.querySelectorAll('.user-status').forEach(function (b) {
+            b.addEventListener('click', function () {
+              var tip = b.dataset.status === 'disabled' ? '确定禁用该用户吗？（将强制下线）' : '确定启用该用户吗？';
+              if (!confirm(tip)) return;
+              API.put('/admin/users/' + b.dataset.id, { status: b.dataset.status }).then(function () { toast('已更新', 'success'); loadUsers(document.getElementById('user-search').value); }).catch(function (e) { toast(e.message, 'error'); });
+            });
+          });
+        }).catch(function (e) { toast(e.message, 'error'); });
+      }
+      document.getElementById('user-reload').addEventListener('click', function () { loadUsers(document.getElementById('user-search').value); });
+      document.getElementById('user-search').addEventListener('input', function () { loadUsers(this.value); });
+
+      /* ========== 7. 推荐管理 ========== */
+      var recEditId = null;
+      function loadRecommendations() {
+        API.get('/admin/recommendations').then(function (list) {
+          var el = document.getElementById('rec-table');
+          if (!list.length) { el.innerHTML = '<div class="tf-empty">暂无推荐</div>'; return; }
+          el.innerHTML = `<table class="admin-table"><thead><tr><th>ID</th><th>标题</th><th>副标题</th><th>图片</th><th>链接</th><th>排序</th><th>启用</th><th>操作</th></tr></thead><tbody>` +
+            list.map(function (r) {
+              return `<tr><td>${r.id}</td>
+                <td class="ellipsis" style="max-width:130px;font-weight:600;">${H.esc(r.title)}</td>
+                <td class="ellipsis" style="max-width:150px;">${H.esc(r.subtitle || '')}</td>
+                <td>${r.image ? `<img class="ta-img" src="${H.esc(r.image)}">` : '—'}</td>
+                <td>${H.esc(r.link)}</td><td>${r.sort || 0}</td>
+                <td>${r.enabled !== false ? '✅' : '❌'}</td>
+                <td><div style="display:flex;gap:6px;">
+                  <button class="tf-btn tf-btn-outline tf-btn-small rec-edit" data-id="${r.id}">编辑</button>
+                  <button class="tf-btn tf-btn-gold tf-btn-small rec-toggle" data-id="${r.id}">${r.enabled !== false ? '停用' : '启用'}</button>
+                  <button class="tf-btn tf-btn-danger tf-btn-small rec-del" data-id="${r.id}">删除</button>
+                </div></td></tr>`;
+            }).join('') + '</tbody></table>';
+          el.querySelectorAll('.rec-edit').forEach(function (b) {
+            b.addEventListener('click', function () {
+              var r = list.find(function (x) { return String(x.id) === b.dataset.id; });
+              recEditId = r.id;
+              document.getElementById('rec-form-title').textContent = '编辑推荐 #' + r.id;
+              document.getElementById('rec-title').value = r.title;
+              document.getElementById('rec-subtitle').value = r.subtitle || '';
+              document.getElementById('rec-image').value = r.image || '';
+              document.getElementById('rec-link').value = r.link || 'index.html';
+              document.getElementById('rec-target-page').value = r.target && r.target.page ? r.target.page : '';
+              document.getElementById('rec-target-id').value = r.target && r.target.id ? r.target.id : '';
+              document.getElementById('rec-sort').value = r.sort || 0;
+              document.getElementById('rec-enabled').checked = r.enabled !== false;
+              document.getElementById('rec-form').style.display = 'block';
+            });
+          });
+          el.querySelectorAll('.rec-toggle').forEach(function (b) {
+            b.addEventListener('click', function () {
+              var r = list.find(function (x) { return String(x.id) === b.dataset.id; });
+              API.put('/admin/recommendations/' + r.id, { enabled: r.enabled === false }).then(function () { toast('已更新', 'success'); loadRecommendations(); }).catch(function (e) { toast(e.message, 'error'); });
+            });
+          });
+          el.querySelectorAll('.rec-del').forEach(function (b) {
+            b.addEventListener('click', function () {
+              if (!confirm('确定删除该推荐吗？')) return;
+              API.del('/admin/recommendations/' + b.dataset.id).then(function () { toast('已删除', 'success'); loadRecommendations(); }).catch(function (e) { toast(e.message, 'error'); });
+            });
+          });
+        }).catch(function (e) { toast(e.message, 'error'); });
+      }
+      document.getElementById('rec-add').addEventListener('click', function () {
+        recEditId = null;
+        document.getElementById('rec-form-title').textContent = '新增推荐';
+        ['rec-title', 'rec-subtitle', 'rec-image'].forEach(function (id) { document.getElementById(id).value = ''; });
+        document.getElementById('rec-link').value = 'index.html';
+        document.getElementById('rec-target-page').value = '';
+        document.getElementById('rec-target-id').value = '';
+        document.getElementById('rec-sort').value = 1;
+        document.getElementById('rec-enabled').checked = true;
+        document.getElementById('rec-form').style.display = 'block';
+      });
+      document.getElementById('rec-cancel').addEventListener('click', function () { document.getElementById('rec-form').style.display = 'none'; });
+      document.getElementById('rec-save').addEventListener('click', function () {
+        var title = document.getElementById('rec-title').value.trim();
+        if (!title) { toast('请填写标题', 'warn'); return; }
+        var body = {
+          title: title,
+          subtitle: document.getElementById('rec-subtitle').value.trim(),
+          image: document.getElementById('rec-image').value.trim(),
+          link: document.getElementById('rec-link').value,
+          target: (function () {
+            var tp = document.getElementById('rec-target-page').value;
+            var tid = Number(document.getElementById('rec-target-id').value) || 0;
+            return tp && tid > 0 ? { page: tp, id: tid } : null;
+          })(),
+          sort: Number(document.getElementById('rec-sort').value) || 0,
+          enabled: document.getElementById('rec-enabled').checked
+        };
+        var req = recEditId ? API.put('/admin/recommendations/' + recEditId, body) : API.post('/admin/recommendations', body);
+        req.then(function () { toast('已保存', 'success'); document.getElementById('rec-form').style.display = 'none'; loadRecommendations(); }).catch(function (e) { toast(e.message, 'error'); });
+      });
+
+      /* ========== 8. 景点管理 ========== */
+      var scenicEditId = null;
+      function loadScenic() {
+        API.get('/admin/scenic').then(function (list) {
+          var el = document.getElementById('scenic-table');
+          if (!list.length) { el.innerHTML = '<div class="tf-empty">暂无景点</div>'; return; }
+          el.innerHTML = `<table class="admin-table"><thead><tr><th>ID</th><th>名称</th><th>分类</th><th>地址</th><th>票价</th><th>评分</th><th>图片</th><th>营业时间</th><th>操作</th></tr></thead><tbody>` +
+            list.map(function (s) {
+              return `<tr><td>${s.id}</td>
+                <td style="font-weight:600;">${H.esc(s.name)}</td>
+                <td>${H.esc(s.category)}</td>
+                <td class="td-multiline">${H.esc(s.address || '')}</td>
+                <td>¥${s.price}</td><td>${s.rating || '—'}</td>
+                <td>${s.image ? `<img class="ta-img" src="${H.esc(s.image)}">` : '—'}</td>
+                <td>${H.esc(s.openTime || '')}</td>
+                <td><div style="display:flex;gap:6px;">
+                  <button class="tf-btn tf-btn-outline tf-btn-small sc-edit" data-id="${s.id}">编辑</button>
+                  <button class="tf-btn tf-btn-danger tf-btn-small sc-del" data-id="${s.id}">删除</button>
+                </div></td></tr>`;
+            }).join('') + '</tbody></table>';
+          el.querySelectorAll('.sc-edit').forEach(function (b) {
+            b.addEventListener('click', function () {
+              var s = list.find(function (x) { return String(x.id) === b.dataset.id; });
+              scenicEditId = s.id;
+              document.getElementById('scenic-form-title').textContent = '编辑景点 #' + s.id;
+              document.getElementById('scenic-name').value = s.name;
+              document.getElementById('scenic-category').value = s.category;
+              document.getElementById('scenic-address').value = s.address || '';
+              document.getElementById('scenic-price').value = s.price;
+              document.getElementById('scenic-rating').value = s.rating || 0;
+              document.getElementById('scenic-open').value = s.openTime || '';
+              document.getElementById('scenic-image').value = s.image || '';
+              document.getElementById('scenic-desc').value = s.description || '';
+              document.getElementById('scenic-form').style.display = 'block';
+            });
+          });
+          el.querySelectorAll('.sc-del').forEach(function (b) {
+            b.addEventListener('click', function () {
+              if (!confirm('确定删除该景点吗？相关预约将保留但对象失效。')) return;
+              API.del('/admin/scenic/' + b.dataset.id).then(function () { toast('已删除', 'success'); loadScenic(); }).catch(function (e) { toast(e.message, 'error'); });
+            });
+          });
+        }).catch(function (e) { toast(e.message, 'error'); });
+      }
+      document.getElementById('scenic-add').addEventListener('click', function () {
+        scenicEditId = null;
+        document.getElementById('scenic-form-title').textContent = '新增景点';
+        ['scenic-name', 'scenic-address', 'scenic-open', 'scenic-image', 'scenic-desc'].forEach(function (id) { document.getElementById(id).value = ''; });
+        document.getElementById('scenic-category').value = 'ancient';
+        document.getElementById('scenic-price').value = 0;
+        document.getElementById('scenic-rating').value = 4.5;
+        document.getElementById('scenic-form').style.display = 'block';
+      });
+      document.getElementById('scenic-cancel').addEventListener('click', function () { document.getElementById('scenic-form').style.display = 'none'; });
+      document.getElementById('scenic-save').addEventListener('click', function () {
+        var name = document.getElementById('scenic-name').value.trim();
+        if (!name) { toast('请输入名称', 'warn'); return; }
+        var body = {
+          name: name,
+          category: document.getElementById('scenic-category').value,
+          address: document.getElementById('scenic-address').value.trim(),
+          price: Number(document.getElementById('scenic-price').value) || 0,
+          rating: Number(document.getElementById('scenic-rating').value) || 0,
+          openTime: document.getElementById('scenic-open').value.trim(),
+          image: document.getElementById('scenic-image').value.trim(),
+          description: document.getElementById('scenic-desc').value.trim()
+        };
+        var req = scenicEditId ? API.put('/admin/scenic/' + scenicEditId, body) : API.post('/admin/scenic', body);
+        req.then(function () { toast('已保存', 'success'); document.getElementById('scenic-form').style.display = 'none'; loadScenic(); }).catch(function (e) { toast(e.message, 'error'); });
+      });
+
+      /* ========== 9. 餐厅管理 ========== */
+      var restEditId = null;
+      function loadRestaurants() {
+        API.get('/admin/restaurants').then(function (list) {
+          var el = document.getElementById('res-table-list');
+          if (!list.length) { el.innerHTML = '<div class="tf-empty">暂无餐厅</div>'; return; }
+          el.innerHTML = `<table class="admin-table"><thead><tr><th>ID</th><th>名称</th><th>分类</th><th>地址</th><th>人均</th><th>评分</th><th>图片</th><th>电话</th><th>操作</th></tr></thead><tbody>` +
+            list.map(function (r) {
+              return `<tr><td>${r.id}</td>
+                <td style="font-weight:600;">${H.esc(r.name)}</td>
+                <td>${H.esc(r.category)}</td>
+                <td class="td-multiline">${H.esc(r.address || '')}</td>
+                <td>¥${r.price}</td><td>${r.rating || '—'}</td>
+                <td>${r.image ? `<img class="ta-img" src="${H.esc(r.image)}">` : '—'}</td>
+                <td>${H.esc(r.phone || '')}</td>
+                <td><div style="display:flex;gap:6px;">
+                  <button class="tf-btn tf-btn-outline tf-btn-small rt-edit" data-id="${r.id}">编辑</button>
+                  <button class="tf-btn tf-btn-danger tf-btn-small rt-del" data-id="${r.id}">删除</button>
+                </div></td></tr>`;
+            }).join('') + '</tbody></table>';
+          el.querySelectorAll('.rt-edit').forEach(function (b) {
+            b.addEventListener('click', function () {
+              var r = list.find(function (x) { return String(x.id) === b.dataset.id; });
+              restEditId = r.id;
+              document.getElementById('res-form-title').textContent = '编辑餐厅 #' + r.id;
+              document.getElementById('res-name').value = r.name;
+              document.getElementById('res-category').value = r.category || '';
+              document.getElementById('res-address').value = r.address || '';
+              document.getElementById('res-price').value = r.price;
+              document.getElementById('res-rating').value = r.rating || 0;
+              document.getElementById('res-open').value = r.openTime || '';
+              document.getElementById('res-phone').value = r.phone || '';
+              document.getElementById('res-image').value = r.image || '';
+              document.getElementById('res-desc').value = r.description || '';
+              document.getElementById('res-form').style.display = 'block';
+            });
+          });
+          el.querySelectorAll('.rt-del').forEach(function (b) {
+            b.addEventListener('click', function () {
+              if (!confirm('确定删除该餐厅吗？')) return;
+              API.del('/admin/restaurants/' + b.dataset.id).then(function () { toast('已删除', 'success'); loadRestaurants(); }).catch(function (e) { toast(e.message, 'error'); });
+            });
+          });
+        }).catch(function (e) { toast(e.message, 'error'); });
+      }
+      document.getElementById('res-add').addEventListener('click', function () {
+        restEditId = null;
+        document.getElementById('res-form-title').textContent = '新增餐厅';
+        ['res-name', 'res-category', 'res-address', 'res-open', 'res-phone', 'res-image', 'res-desc'].forEach(function (id) { document.getElementById(id).value = ''; });
+        document.getElementById('res-price').value = 50;
+        document.getElementById('res-rating').value = 4.5;
+        document.getElementById('res-form').style.display = 'block';
+      });
+      document.getElementById('res-cancel').addEventListener('click', function () { document.getElementById('res-form').style.display = 'none'; });
+      document.getElementById('res-save').addEventListener('click', function () {
+        var name = document.getElementById('res-name').value.trim();
+        if (!name) { toast('请输入名称', 'warn'); return; }
+        var body = {
+          name: name,
+          category: document.getElementById('res-category').value.trim(),
+          address: document.getElementById('res-address').value.trim(),
+          price: Number(document.getElementById('res-price').value) || 0,
+          rating: Number(document.getElementById('res-rating').value) || 0,
+          openTime: document.getElementById('res-open').value.trim(),
+          phone: document.getElementById('res-phone').value.trim(),
+          image: document.getElementById('res-image').value.trim(),
+          description: document.getElementById('res-desc').value.trim()
+        };
+        var req = restEditId ? API.put('/admin/restaurants/' + restEditId, body) : API.post('/admin/restaurants', body);
+        req.then(function () { toast('已保存', 'success'); document.getElementById('res-form').style.display = 'none'; loadRestaurants(); }).catch(function (e) { toast(e.message, 'error'); });
+      });
+
+      /* ========== 初始加载全部模块 ========== */
+      loadStats();
+      loadPosts('all');
+      loadComments();
+      loadReservations('all');
+      loadAnnouncements();
+      loadUsers('');
+      loadRecommendations();
+      loadScenic();
+      loadRestaurants();
+    });
+  </script>
+</body>
+</html>

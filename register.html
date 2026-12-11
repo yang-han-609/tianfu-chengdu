@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>注册 - 天府成都旅游网</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/user.css">
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-box">
+      <h1>注册新账号</h1>
+      <div class="auth-sub">加入天府成都，开启你的成都之旅</div>
+
+      <form id="register-form" novalidate>
+        <div class="auth-avatar-wrap">
+          <img id="avatar-preview" class="auth-avatar-preview" src="" alt="头像预览" style="display:none;">
+          <label class="auth-avatar-btn" for="avatar-input">📷 上传头像（可选）</label>
+          <input type="file" id="avatar-input" accept="image/*">
+          <div class="auth-hint">支持 jpg/png，大小不超过 2MB</div>
+        </div>
+
+        <div class="auth-field">
+          <label for="username">用户名 <span style="color:#c4412b;">*</span></label>
+          <input type="text" id="username" placeholder="2-20位字母/数字/中文/下划线" autocomplete="username">
+          <div class="auth-error" id="username-error"></div>
+        </div>
+        <div class="auth-field">
+          <label for="password">密码 <span style="color:#c4412b;">*</span></label>
+          <input type="password" id="password" placeholder="至少 6 位" autocomplete="new-password">
+          <div class="auth-error" id="password-error"></div>
+        </div>
+        <div class="auth-field">
+          <label for="password2">确认密码 <span style="color:#c4412b;">*</span></label>
+          <input type="password" id="password2" placeholder="再次输入密码" autocomplete="new-password">
+          <div class="auth-error" id="password2-error"></div>
+        </div>
+        <div class="auth-field">
+          <label for="phone">手机号</label>
+          <input type="text" id="phone" placeholder="11 位手机号（可选）">
+          <div class="auth-error" id="phone-error"></div>
+        </div>
+        <div class="auth-field">
+          <label for="email">邮箱</label>
+          <input type="text" id="email" placeholder="邮箱（可选）">
+          <div class="auth-hint">手机号和邮箱至少填写一个</div>
+          <div class="auth-error" id="email-error"></div>
+        </div>
+
+        <button type="submit" class="auth-submit" id="register-btn">注 册</button>
+      </form>
+
+      <div class="auth-footer">
+        已有账号？<a href="login.html">直接登录</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var form = document.getElementById('register-form');
+      var btn = document.getElementById('register-btn');
+      var avatarInput = document.getElementById('avatar-input');
+      var avatarPreview = document.getElementById('avatar-preview');
+
+      // 头像预览
+      avatarInput.addEventListener('change', function () {
+        var file = avatarInput.files[0];
+        if (!file) return;
+        if (file.size > 2 * 1024 * 1024) { toast('头像不能超过 2MB', 'warn'); avatarInput.value = ''; return; }
+        if (!/^image\//.test(file.type)) { toast('请选择图片文件', 'warn'); avatarInput.value = ''; return; }
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          avatarPreview.src = ev.target.result;
+          avatarPreview.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var username = document.getElementById('username').value.trim();
+        var password = document.getElementById('password').value;
+        var password2 = document.getElementById('password2').value;
+        var phone = document.getElementById('phone').value.trim();
+        var email = document.getElementById('email').value.trim();
+
+        // 前端校验
+        var err = function (id, msg) { document.getElementById(id + '-error').textContent = msg; return false; };
+        var clear = function (id) { document.getElementById(id + '-error').textContent = ''; };
+        clear('username'); clear('password'); clear('password2'); clear('phone'); clear('email');
+
+        var ok = true;
+        if (!/^[\w\u4e00-\u9fa5]{2,20}$/.test(username)) { err('username', '用户名需为 2-20 位字母/数字/中文/下划线'); ok = false; }
+        if (password.length < 6) { err('password', '密码至少 6 位'); ok = false; }
+        if (password !== password2) { err('password2', '两次输入的密码不一致'); ok = false; }
+        if (!phone && !email) { err('phone', '手机号和邮箱至少填写一个'); ok = false; }
+        if (phone && !/^1[3-9]\d{9}$/.test(phone)) { err('phone', '手机号格式不正确'); ok = false; }
+        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err('email', '邮箱格式不正确'); ok = false; }
+        if (!ok) return;
+
+        var fd = new FormData();
+        fd.append('username', username);
+        fd.append('password', password);
+        fd.append('phone', phone);
+        fd.append('email', email);
+        if (avatarInput.files[0]) fd.append('avatar', avatarInput.files[0]);
+
+        btn.disabled = true;
+        btn.textContent = '注册中…';
+        API.upload('/auth/register', fd)
+          .then(function () {
+            toast('注册成功，请登录', 'success');
+            setTimeout(function () { window.location.href = 'login.html'; }, 700);
+          })
+          .catch(function (err2) {
+            btn.disabled = false;
+            btn.textContent = '注 册';
+            toast(err2.message, 'error');
+          });
+      });
+    });
+  </script>
+</body>
+</html>

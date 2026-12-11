@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>成都美食 - 天府成都旅游网</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/food.css">
+  <link rel="stylesheet" href="css/user.css">
+</head>
+<body>
+  <div class="top-ad">
+    <span>🌼 成都欢迎您 | 2026成都国际马拉松火热报名中</span>
+    <button class="close-btn">&times;</button>
+  </div>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <img src="public/images/logo/logo.png" alt="天府成都" class="logo-icon">
+        <div class="logo-text">天府成都</div>
+      </a>
+      
+      <div class="nav-links">
+        <a href="index.html">首页</a>
+        <a href="scenic.html">景点</a>
+        <a href="food.html" class="active">美食</a>
+        <a href="culture.html">文化</a>
+        <a href="about.html">关于成都</a>
+        <a href="contact.html">联系我们</a>
+      </div>
+      
+      <div class="nav-right">
+        <div class="search-box">
+          <div class="search-wrapper">
+            <input type="text" id="global-search" placeholder="搜索美食或地址...">
+            <button id="global-search-btn">🔍</button>
+          </div>
+        </div>
+        
+        <div class="dropdown">
+          <button class="dropdown-btn">🛒 购物车</button>
+          <div class="dropdown-menu">
+            <div class="empty-cart">
+              <div class="empty-icon">🛒</div>
+              <p>购物车空空如也</p>
+            </div>
+          </div>
+        </div>
+        
+        <div id="user-area"></div>
+        
+        <button class="menu-toggle">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="subnavbar">
+    <div class="subnav-container">
+      <a href="javascript:void(0)" class="subnav-item active" data-category="all">全部美食</a>
+      <a href="javascript:void(0)" class="subnav-item" data-category="hotpot">火锅</a>
+      <a href="javascript:void(0)" class="subnav-item" data-category="sichuan">川菜</a>
+      <a href="javascript:void(0)" class="subnav-item" data-category="snacks">小吃</a>
+      <a href="javascript:void(0)" class="subnav-item" data-category="chuanchuan">串串香</a>
+    </div>
+  </div>
+
+  <div class="food-page">
+    <div class="page-header">
+      <h1>成都美食</h1>
+      <p>品尝地道的成都味道，感受舌尖上的盛宴</p>
+    </div>
+
+    <div id="recommend-bar"></div>
+
+    <div class="sticky-nav">
+      <div class="sticky-container">
+        <button class="active" data-category="all">全部</button>
+        <button data-category="hotpot">火锅</button>
+        <button data-category="sichuan">川菜</button>
+        <button data-category="snacks">小吃</button>
+        <button data-category="chuanchuan">串串香</button>
+        <button data-category="dessert">甜品</button>
+      </div>
+    </div>
+
+    <div class="food-content">
+      <div class="accordion">
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <div class="header-left">
+              <span class="icon">🍲</span>
+              <div>
+                <div class="title">四川火锅</div>
+                <div class="count">6道精选菜品</div>
+              </div>
+            </div>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="accordion-content">
+            <div class="food-grid">
+              <div class="food-card" data-category="hotpot">
+                <div class="magnifier-container">
+                  <img src="public/images/food/malahuoguo.jpg" alt="麻辣火锅">
+                </div>
+                <div class="card-info">
+                  <h3>麻辣火锅</h3>
+                  <p>经典红汤锅底，麻辣鲜香，回味无穷</p>
+                  <div class="price-row">
+                    <span class="current-price">¥168</span>
+                    <span class="original-price">¥198</span>
+                    <span class="save-tag">省30元</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="food-card" data-category="hotpot">
+                <div class="magnifier-container">
+                  <img src="public/images/food/fanqiehuoguo.jpg" alt="番茄火锅">
+                </div>
+                <div class="card-info">
+                  <h3>番茄火锅</h3>
+                  <p>酸甜开胃的番茄汤底，老少皆宜</p>
+                  <div class="price-row">
+                    <span class="current-price">¥148</span>
+                    <span class="original-price">¥178</span>
+                    <span class="save-tag">省30元</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="food-card" data-category="hotpot">
+                <div class="magnifier-container">
+                  <img src="public/images/food/juntanghuoguo.jpg" alt="菌汤火锅">
+                </div>
+                <div class="card-info">
+                  <h3>菌汤火锅</h3>
+                  <p>鲜美菌菇汤底，营养健康之选</p>
+                  <div class="price-row">
+                    <span class="current-price">¥158</span>
+                    <span class="original-price">¥188</span>
+                    <span class="save-tag">省30元</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="food-card" data-category="hotpot">
+                <div class="magnifier-container">
+                  <img src="public/images/food/xianqieniurou.jpg" alt="鲜切牛肉">
+                </div>
+                <div class="card-info">
+                  <h3>鲜切牛肉</h3>
+                  <p>精选优质牛肉，鲜嫩多汁</p>
+                  <div class="price-row">
+                    <span class="current-price">¥68</span>
+                    <span class="original-price">¥88</span>
+                    <span class="save-tag">省20元</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="food-card" data-category="hotpot">
+                <div class="magnifier-container">
+                  <img src="public/images/food/shucaipinpan.jpg" alt="蔬菜拼盘">
+                </div>
+                <div class="card-info">
+                  <h3>蔬菜拼盘</h3>
+                  <p>新鲜时令蔬菜，营养均衡</p>
+                  <div class="price-row">
+                    <span class="current-price">¥38</span>
+                    <span class="original-price">¥48</span>
+                    <span class="save-tag">省10元</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="food-card" data-category="hotpot">
+                <div class="magnifier-container">
+                  <img src="public/images/food/yaxuedoufu.jpg" alt="鸭血豆腐">
+                </div>
+                <div class="card-info">
+                  <h3>鸭血豆腐</h3>
+                  <p>火锅必点，嫩滑入味</p>
+                  <div class="price-row">
+                    <span class="current-price">¥28</span>
+                    <span class="original-price">¥38</span>
+                    <span class="save-tag">省10元</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <div class="header-left">
+              <span class="icon">🍛</span>
+              <div>
+                <div class="title">经典川菜</div>
+                <div class="count">6道精选菜品</div>
+              </div>
+            </div>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="accordion-content">
+            <div class="food-grid">
+              <div class="food-card" data-category="sichuan">
+                <div class="magnifier-container">
+                  <img src="public/images/food/mapo.jpg" alt="麻婆豆腐">
+                </div>
+                <div class="card-info">
+                  <h3>麻婆豆腐</h3>
+                  <p>川菜经典，麻辣鲜香嫩烫</p>
+                  <div class="price-row">
+                    <span class="current-price">¥38</span>
+                    <span class="original-price">¥48</span>
+                    <span class="save-tag">省10元</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="food-card" data-category="sichuan">
+                <div class="magnifier-container">
+                  <img src="public/images/food/gongbaojiding.jpg" alt="宫保鸡丁">
+                </div>
+                <div class="card-info">
+                  <h3>宫保鸡丁</h3>
+                  <p>酸甜微辣，花生香脆</p>
+                  <div class="price-row">
+                    <span class="current-price">¥48</span>
+                    <span class="original-price">¥58</span>
+                    <span class="save-tag">省10元</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="food-card" data-category="sichuan">
+                <div class="magnifier-container">
+                  <img src="public/images/food/suancaiyu.jpg" alt="水煮鱼">
+                </div>
+                <div class="card-info">
+                  <h3>水煮鱼</h3>
+                  <p>麻辣鲜香，鱼肉嫩滑</p>
+                  <div class="price-row">
+                    <span class="current-price">¥88</span>
+                    <span class="original-price">¥108</span>
+                    <span class="save-tag">省20元</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="food-card" data-category="sichuan">
+                <div class="magnifier-container">
+                  <img src="public/images/food/huiguorou.jpg" alt="回锅肉">
+                </div>
+                <div class="card-info">
+                  <h3>回锅肉</h3>
+                  <p>肥而不腻，香气四溢</p>
+                  <div class="price-row">
+                    <span class="current-price">¥48</span>
+                    <span class="original-price">¥58</span>
+                    <span class="save-tag">省10元</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="food-card" data-category="sichuan">
+                <div class="magnifier-container">
+                  <img src="public/images/food/laziji.jpg" alt="辣子鸡">
+                </div>
+                <div class="card-info">
+                  <h3>辣子鸡</h3>
+                  <p>外酥里嫩，麻辣过瘾</p>
+                  <div class="price-row">
+                    <span class="current-price">¥58</span>
+                    <span class="original-price">¥68</span>
+                    <span class="save-tag">省10元</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="food-card" data-category="sichuan">
+                <div class="magnifier-container">
+                  <img src="public/images/food/dandan.jpg" alt="担担面">
+                </div>
+                <div class="card-info">
+                  <h3>担担面</h3>
+                  <p>面条劲道，麻辣鲜香</p>
+                  <div class="price-row">
+                    <span class="current-price">¥28</span>
+                    <span class="original-price">¥35</span>
+                    <span class="save-tag">省7元</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <div class="header-left">
+              <span class="icon">🥟</span>
+              <div>
+                <div class="title">特色小吃</div>
+                <div class="count">6道精选菜品</div>
+              </div>
+            </div>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="accordion-content">
+            <div class="food-grid">
+              <div class="food-card" data-category="snacks">
+                <div class="magnifier-container">
+                  <img src="public/images/food/longchaoshou.jpg" alt="龙抄手">
+                </div>
+                <div class="card-info">
+                  <h3>龙抄手</h3>
+                  <p>皮薄馅大，汤鲜味美</p>
+                  <div class="price-row">
+                    <span class="current-price">¥25</span>
+                    <span class="original-price">¥32</span>
+                    <span class="save-tag">省7元</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="food-card" data-category="snacks">
+                <div class="magnifier-container">
+                  <img src="public/images/food/zhongshuijiao.jpg" alt="钟水饺">
+                </div>
+                <div class="card-info">
+                  <h3>钟水饺</h3>
+                  <p>红油水饺，甜辣适口</p>
+                  <div class="price-row">
+                    <span class="current-price">¥22</span>
+                    <span class="original-price">¥28</span>
+                    <span class="save-tag">省6元</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="food-card" data-category="snacks">
+                <div class="magnifier-container">
+                  <img src="public/images/food/liangmian.jpg" alt="凉面">
+                </div>
+                <div class="card-info">
+                  <h3>凉面</h3>
+                  <p>清凉爽口，麻辣开胃</p>
+                  <div class="price-row">
+                    <span class="current-price">¥18</span>
+                    <span class="original-price">¥24</span>
+                    <span class="save-tag">省6元</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="food-card" data-category="snacks">
+                <div class="magnifier-container">
+                  <img src="public/images/food/bingfen.jpg" alt="冰粉">
+                </div>
+                <div class="card-info">
+                  <h3>冰粉</h3>
+                  <p>清凉解暑，甜糯可口</p>
+                  <div class="price-row">
+                    <span class="current-price">¥15</span>
+                    <span class="original-price">¥20</span>
+                    <span class="save-tag">省5元</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="food-card" data-category="snacks">
+                <div class="magnifier-container">
+                  <img src="public/images/food/sandapao.jpg" alt="三大炮">
+                </div>
+                <div class="card-info">
+                  <h3>三大炮</h3>
+                  <p>香甜软糯，特色小吃</p>
+                  <div class="price-row">
+                    <span class="current-price">¥18</span>
+                    <span class="original-price">¥25</span>
+                    <span class="save-tag">省7元</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="food-card" data-category="snacks">
+                <div class="magnifier-container">
+                  <img src="public/images/food/fuqifeipian.jpg" alt="夫妻肺片">
+                </div>
+                <div class="card-info">
+                  <h3>夫妻肺片</h3>
+                  <p>麻辣鲜香，经典凉菜</p>
+                  <div class="price-row">
+                    <span class="current-price">¥38</span>
+                    <span class="original-price">¥48</span>
+                    <span class="save-tag">省10元</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <div class="header-left">
+              <span class="icon">🍢</span>
+              <div>
+                <div class="title">串串香</div>
+                <div class="count">6道精选菜品</div>
+              </div>
+            </div>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="accordion-content">
+            <div class="food-grid">
+              <div class="food-card" data-category="chuanchuan">
+                <div class="magnifier-container">
+                  <img src="public/images/food/malachuanchuan.jpg" alt="串串香">
+                </div>
+                <div class="card-info">
+                  <h3>麻辣串串</h3>
+                  <p>荤素搭配，麻辣过瘾</p>
+                  <div class="price-row">
+                    <span class="current-price">¥0.8</span>
+                    <span class="original-price">¥1.0</span>
+                    <span class="save-tag">省0.2元</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="food-card" data-category="chuanchuan">
+                <div class="magnifier-container">
+                  <img src="public/images/food/niurouchuanchuan.jpg" alt="牛肉串串">
+                </div>
+                <div class="card-info">
+                  <h3>牛肉串串</h3>
+                  <p>精选牛肉，鲜嫩多汁</p>
+                  <div class="price-row">
+                    <span class="current-price">¥1.5</span>
+                    <span class="original-price">¥2.0</span>
+                    <span class="save-tag">省0.5元</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="food-card" data-category="chuanchuan">
+                <div class="magnifier-container">
+                  <img src="public/images/food/shucaichuanchuan.jpg" alt="蔬菜串串">
+                </div>
+                <div class="card-info">
+                  <h3>蔬菜串串</h3>
+                  <p>新鲜蔬菜，营养健康</p>
+                  <div class="price-row">
+                    <span class="current-price">¥0.5</span>
+                    <span class="original-price">¥0.8</span>
+                    <span class="save-tag">省0.3元</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="food-card" data-category="chuanchuan">
+                <div class="magnifier-container">
+                  <img src="public/images/food/yuwenchuanchuan.jpg" alt="鱼丸串串">
+                </div>
+                <div class="card-info">
+                  <h3>鱼丸串串</h3>
+                  <p>Q弹鱼丸，鲜美可口</p>
+                  <div class="price-row">
+                    <span class="current-price">¥1.0</span>
+                    <span class="original-price">¥1.5</span>
+                    <span class="save-tag">省0.5元</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="food-card" data-category="chuanchuan">
+                <div class="magnifier-container">
+                  <img src="public/images/food/doufuchuanchuan.jpg" alt="豆腐串串">
+                </div>
+                <div class="card-info">
+                  <h3>豆腐串串</h3>
+                  <p>嫩滑豆腐，吸饱汤汁</p>
+                  <div class="price-row">
+                    <span class="current-price">¥0.6</span>
+                    <span class="original-price">¥0.8</span>
+                    <span class="save-tag">省0.2元</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="food-card" data-category="chuanchuan">
+                <div class="magnifier-container">
+                  <img src="public/images/food/junguchuanchuan.jpg" alt="菌菇串串">
+                </div>
+                <div class="card-info">
+                  <h3>菌菇串串</h3>
+                  <p>鲜香菌菇，营养丰富</p>
+                  <div class="price-row">
+                    <span class="current-price">¥0.8</span>
+                    <span class="original-price">¥1.2</span>
+                    <span class="save-tag">省0.4元</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <div class="header-left">
+              <span class="icon">🍧</span>
+              <div>
+                <div class="title">特色甜品</div>
+                <div class="count">6道精选菜品</div>
+              </div>
+            </div>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="accordion-content">
+            <div class="food-grid">
+              <div class="food-card" data-category="dessert">
+                <div class="magnifier-container">
+                  <img src="public/images/food/bingfen.jpg" alt="冰粉">
+                </div>
+                <div class="card-info">
+                  <h3>冰粉</h3>
+                  <p>清凉解暑，甜糯可口</p>
+                  <div class="price-row">
+                    <span class="current-price">¥15</span>
+                    <span class="original-price">¥20</span>
+                    <span class="save-tag">省5元</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="food-card" data-category="dessert">
+                <div class="magnifier-container">
+                  <img src="public/images/food/lianggao.jpg" alt="凉糕">
+                </div>
+                <div class="card-info">
+                  <h3>凉糕</h3>
+                  <p>清凉解暑，甜糯可口</p>
+                  <div class="price-row">
+                    <span class="current-price">¥15</span>
+                    <span class="original-price">¥20</span>
+                    <span class="save-tag">省5元</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="food-card" data-category="dessert">
+                <div class="magnifier-container">
+                  <img src="public/images/food/yuyuan.jpg" alt="芋圆">
+                </div>
+                <div class="card-info">
+                  <h3>芋圆</h3>
+                  <p>Q弹爽滑，香甜可口</p>
+                  <div class="price-row">
+                    <span class="current-price">¥22</span>
+                    <span class="original-price">¥28</span>
+                    <span class="save-tag">省6元</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="food-card" data-category="dessert">
+                <div class="magnifier-container">
+                  <img src="public/images/food/zhimagao.jpg" alt="芝麻糕">
+                </div>
+                <div class="card-info">
+                  <h3>芝麻糕</h3>
+                  <p>芝麻香浓，口感细腻</p>
+                  <div class="price-row">
+                    <span class="current-price">¥18</span>
+                    <span class="original-price">¥24</span>
+                    <span class="save-tag">省6元</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="food-card" data-category="dessert">
+                <div class="magnifier-container">
+                  <img src="public/images/food/sandapao.jpg" alt="三大炮">
+                </div>
+                <div class="card-info">
+                  <h3>三大炮</h3>
+                  <p>香甜软糯，特色小吃</p>
+                  <div class="price-row">
+                    <span class="current-price">¥18</span>
+                    <span class="original-price">¥25</span>
+                    <span class="save-tag">省7元</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="food-card" data-category="dessert">
+                <div class="magnifier-container">
+                  <img src="public/images/food/xianguoshala.jpg" alt="鲜果沙拉">
+                </div>
+                <div class="card-info">
+                  <h3>鲜果沙拉</h3>
+                  <p>新鲜水果，健康美味</p>
+                  <div class="price-row">
+                    <span class="current-price">¥28</span>
+                    <span class="original-price">¥35</span>
+                    <span class="save-tag">省7元</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-section">
+        <h3>关于我们</h3>
+        <p>成都旅游官方网站，为您提供最全面的成都旅游信息。</p>
+      </div>
+      
+      <div class="footer-section">
+        <h3>快速链接</h3>
+        <ul>
+          <li><a href="index.html">首页</a></li>
+          <li><a href="scenic.html">景点</a></li>
+          <li><a href="food.html">美食</a></li>
+          <li><a href="culture.html">文化</a></li>
+          <li><a href="about.html">关于成都</a></li>
+          <li><a href="contact.html">联系我们</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h3>联系方式</h3>
+        <ul class="contact-info">
+          <li>📞 400-000-0000</li>
+          <li>📧 service@chengdu.com</li>
+          <li>📍 成都市锦江区春熙路</li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h3>关注我们</h3>
+        <div class="social-links">
+          <a href="#" title="微信">💬</a>
+          <a href="#" title="微博">📱</a>
+          <a href="#" title="抖音">🎵</a>
+          <a href="#" title="小红书">📕</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      © 2026 天府成都旅游网 版权所有 | 蜀ICP备12345678号
+    </div>
+  </footer>
+
+  <button class="back-to-top">↑</button>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/gesture.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      initAccordion('.accordion');
+      initMagnifier('.magnifier-container');
+      App.initRecommendBar('#recommend-bar');
+
+      function applyFoodCategory(category) {
+        // Update all filter buttons
+        const allButtons = document.querySelectorAll('.subnavbar .subnav-item[data-category], .sticky-nav button[data-category]');
+        allButtons.forEach(function(btn) {
+          btn.classList.remove('active');
+        });
+
+        // Activate matching buttons
+        const subItems = document.querySelectorAll('.subnavbar .subnav-item[data-category="' + category + '"]');
+        subItems.forEach(function(item) {
+          item.classList.add('active');
+        });
+
+        const stickyButtons = document.querySelectorAll('.sticky-nav button[data-category="' + category + '"]');
+        stickyButtons.forEach(function(btn) {
+          btn.classList.add('active');
+        });
+
+        // Filter cards with animation
+        const cards = document.querySelectorAll('.food-card');
+        cards.forEach(function(card, index) {
+          card.classList.remove('filter-showing');
+          
+          if (category === 'all' || card.dataset.category === category) {
+            card.classList.remove('filter-hidden');
+            card.style.display = 'block';
+            
+            setTimeout(function() {
+              card.classList.add('filter-showing');
+            }, index * 40);
+          } else {
+            card.classList.add('filter-hidden');
+            setTimeout(function() {
+              card.style.display = 'none';
+            }, 300);
+          }
+        });
+
+        // Filter accordion items with animation
+        const accordionItems = document.querySelectorAll('.accordion-item');
+        accordionItems.forEach(function(item, index) {
+          const content = item.querySelector('.accordion-content');
+          const hasVisibleCards = content.querySelector('.food-card[data-category="' + category + '"]') || category === 'all';
+
+          if (hasVisibleCards) {
+            item.classList.remove('filter-hidden');
+            item.style.display = 'block';
+            setTimeout(function() {
+              item.classList.add('filter-showing');
+            }, index * 60);
+          } else {
+            item.classList.add('filter-hidden');
+            item.classList.remove('open');
+            setTimeout(function() {
+              item.style.display = 'none';
+            }, 300);
+          }
+        });
+
+        // Scroll to content
+        const target = document.querySelector('.food-content');
+        if (target) {
+          const rect = target.getBoundingClientRect();
+          window.scrollTo({
+            top: rect.top + window.pageYOffset - 140,
+            behavior: 'smooth'
+          });
+        }
+      }
+
+      // Bind all filter buttons (subnavbar + sticky-nav)
+      const allFilterButtons = document.querySelectorAll(
+        '.subnavbar .subnav-item[data-category], .sticky-nav button[data-category]'
+      );
+      allFilterButtons.forEach(function(btn) {
+        btn.addEventListener('click', function(e) {
+          if (e.preventDefault) e.preventDefault();
+          const category = btn.dataset.category;
+          if (category) applyFoodCategory(category);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

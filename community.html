@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>社区广场 - 天府成都旅游网</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/user.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <img src="public/images/logo/logo.png" alt="天府成都" class="logo-icon">
+        <div class="logo-text">天府成都</div>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">首页</a>
+        <a href="scenic.html">景点</a>
+        <a href="food.html">美食</a>
+        <a href="culture.html">文化</a>
+        <a href="about.html">关于成都</a>
+        <a href="contact.html">联系我们</a>
+      </div>
+      <div class="nav-right">
+        <button class="menu-toggle">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="tf-page">
+    <div class="tf-container">
+      <div class="tf-page-hero">
+        <h1>社区广场</h1>
+        <p>分享你的成都故事，聊聊好吃好玩的地方</p>
+      </div>
+
+      <div class="community-layout">
+        <!-- 帖子列表 -->
+        <main>
+          <div id="post-list"></div>
+        </main>
+
+        <!-- 右侧：发布 / 详情 -->
+        <aside class="community-side">
+          <!-- 发帖表单 -->
+          <div class="tf-card community-form" id="publish-box">
+            <h3 style="font-family:var(--font-serif,'Noto Serif SC',serif);font-size:17px;color:#1a3a2a;margin:0 0 14px;" id="publish-title">📝 发布新帖</h3>
+            <div class="auth-field">
+              <input type="text" id="post-title" maxlength="50" placeholder="标题（50 字以内）">
+            </div>
+            <div class="auth-field">
+              <textarea id="post-content" rows="6" maxlength="5000" placeholder="分享你的成都游记、美食探店、旅行攻略…"></textarea>
+            </div>
+            <div class="auth-field">
+              <label for="post-image" style="display:inline-block;font-size:13px;color:#1a3a2a;border:1px dashed #1a3a2a;border-radius:8px;padding:7px 14px;cursor:pointer;">🖼️ 上传图片（可选，≤2MB）</label>
+              <input type="file" id="post-image" accept="image/*" style="display:none;">
+              <img id="post-img-preview" class="community-img-preview" src="" alt="预览">
+            </div>
+            <button class="tf-btn tf-btn-primary tf-btn-block" id="post-submit">发 布</button>
+            <div class="post-status-line" id="post-status"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- 帖子详情弹窗 -->
+  <div class="reserve-modal" id="post-modal">
+    <div class="reserve-modal-box" style="max-width:640px;">
+      <div class="rm-actions" style="justify-content:space-between;margin-bottom:12px;">
+        <h3 style="margin:0;font-size:18px;color:#1a3a2a;" id="pm-title"></h3>
+        <button class="rm-close" id="pm-close">✕</button>
+      </div>
+      <div id="pm-body" style="font-size:14px;color:#444;line-height:1.8;max-height:50vh;overflow-y:auto;word-break:break-word;"></div>
+      <div id="pm-comments"></div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/gesture.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var H = window.tfHelpers;
+      var listEl = document.getElementById('post-list');
+      var imgInput = document.getElementById('post-image');
+      var imgPreview = document.getElementById('post-img-preview');
+      var statusLine = document.getElementById('post-status');
+
+      // 图片预览
+      imgInput.addEventListener('change', function () {
+        var file = imgInput.files[0];
+        if (!file) return;
+        if (file.size > 2 * 1024 * 1024) { toast('图片不能超过 2MB', 'warn'); imgInput.value = ''; return; }
+        if (!/^image\//.test(file.type)) { toast('请选择图片文件', 'warn'); imgInput.value = ''; return; }
+        var reader = new FileReader();
+        reader.onload = function (ev) { imgPreview.src = ev.target.result; imgPreview.style.display = 'block'; };
+        reader.readAsDataURL(file);
+      });
+
+      // 编辑模式：?edit=id
+      var editId = new URLSearchParams(window.location.search).get('edit');
+      if (editId) loadPostForEdit(editId);
+
+      function loadPostForEdit(id) {
+        API.get('/posts/' + id).then(function (data) {
+          var p = data.post;
+          if (p.status === 'published') { toast('已发布的帖子不能编辑', 'warn'); return; }
+          document.getElementById('publish-title').textContent = '✏️ 编辑帖子';
+          document.getElementById('post-title').value = p.title;
+          document.getElementById('post-content').value = p.content;
+          if (p.image) { imgPreview.src = p.image; imgPreview.style.display = 'block'; }
+          document.getElementById('post-submit').textContent = '保存修改';
+          statusLine.textContent = p.status === 'rejected' ? ('当前状态：已驳回（' + (p.rejectReason || '内容不符合规范') + '），可修改后重新提交' ) : '当前状态：待审核，可修改后重新提交';
+        }).catch(function (err) { toast(err.message, 'error'); });
+      }
+
+      // 发布/保存
+      document.getElementById('post-submit').addEventListener('click', function () {
+        if (!API.requireLogin()) return;
+        var title = document.getElementById('post-title').value.trim();
+        var content = document.getElementById('post-content').value.trim();
+        if (!title) { toast('请输入标题', 'warn'); return; }
+        if (!content) { toast('请输入内容', 'warn'); return; }
+
+        var fd = new FormData();
+        fd.append('title', title);
+        fd.append('content', content);
+        if (imgInput.files[0]) fd.append('image', imgInput.files[0]);
+
+        var btn = document.getElementById('post-submit');
+        btn.disabled = true;
+        var done = function (msg) {
+          btn.disabled = false;
+          toast(msg, 'success');
+          setTimeout(function () { window.location.href = 'community.html'; }, 700);
+        };
+        if (editId) {
+          API.putUpload('/posts/' + editId, fd).then(function () { done('已更新，等待重新审核'); })
+            .catch(function (err) { btn.disabled = false; toast(err.message, 'error'); });
+        } else {
+          API.upload('/posts', fd).then(function () { done('发布成功，等待管理员审核'); })
+            .catch(function (err) { btn.disabled = false; toast(err.message, 'error'); });
+        }
+      });
+
+      // 渲染帖子列表
+      function renderList(list) {
+        if (!list.length) {
+          listEl.innerHTML = '<div class="tf-card tf-empty">还没有已发布的帖子，快来发第一篇吧！</div>';
+          return;
+        }
+        listEl.innerHTML = list.map(function (p) {
+          return `<div class="community-post">
+            <div class="community-post-head">
+              ${H.avatarHtml({ username: p.username, avatar: p.avatar }, 34)}
+              <span class="community-post-author">${H.esc(p.username)}</span>
+              <span class="community-post-time">${H.fmtDate(p.createdAt)} · 浏览 ${p.viewCount || 0}</span>
+            </div>
+            <div class="community-post-title"><a href="javascript:void(0)" class="post-open" data-id="${p.id}" style="color:inherit;text-decoration:none;">${H.esc(p.title)}</a></div>
+            <div class="community-post-content" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">${H.esc(p.content)}</div>
+            ${p.image ? `<img src="${H.esc(p.image)}" alt="" style="max-width:100%;border-radius:10px;margin-top:10px;max-height:240px;object-fit:cover;">` : ''}
+            <div class="community-post-foot">
+              <button class="interact-btn like-btn ${isLikedByMe(p) ? 'active' : ''}" data-type="post" data-id="${p.id}">
+                ❤️ <span class="ib-count">${p.likeCount || 0}</span>
+              </button>
+              <button class="interact-btn post-open" data-id="${p.id}">💬 评论</button>
+            </div>
+          </div>`;
+        }).join('');
+
+        listEl.querySelectorAll('.post-open').forEach(function (btn) {
+          btn.addEventListener('click', function () { openPost(btn.dataset.id); });
+        });
+        bindPostLikes();
+      }
+
+      var myLikes = [];
+      function isLikedByMe(p) { return myLikes.indexOf(p.id) >= 0; }
+
+      function bindPostLikes() {
+        document.querySelectorAll('.like-btn[data-type="post"]').forEach(function (btn) {
+          if (btn.__bound) return;
+          btn.__bound = true;
+          App.interactionBtn(btn, { type: 'like', targetType: 'post', targetId: btn.dataset.id, targetName: null });
+        });
+      }
+
+      // 打开帖子详情
+      var currentPostId = null;
+      function openPost(id) {
+        if (!API.requireLogin()) return;
+        currentPostId = id;
+        API.get('/posts/' + id).then(function (data) {
+          var p = data.post;
+          document.getElementById('pm-title').textContent = p.title;
+          var body = document.getElementById('pm-body');
+          body.innerHTML = `
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+              ${H.avatarHtml({ username: p.username, avatar: p.avatar }, 36)}
+              <span style="font-weight:600;color:#1a3a2a;">${H.esc(p.username)}</span>
+              <span style="color:#aaa;font-size:12px;">${H.fmtDate(p.createdAt)} · 浏览 ${p.viewCount || 0}</span>
+            </div>
+            <div>${H.esc(p.content).replace(/\n/g, '<br>')}</div>
+            ${p.image ? `<img src="${H.esc(p.image)}" style="max-width:100%;border-radius:10px;margin-top:12px;">` : ''}
+            <div style="margin-top:14px;">
+              <button class="interact-btn like-btn ${isLikedByMe(p) ? 'active' : ''}" data-type="post" data-id="${p.id}">❤️ <span class="ib-count">${p.likeCount || 0}</span></button>
+            </div>
+          `;
+          document.getElementById('pm-comments').innerHTML = '';
+          App.initComments(document.getElementById('pm-comments'), { targetType: 'post', targetId: id });
+          document.getElementById('post-modal').classList.add('show');
+          bindPostLikes();
+        }).catch(function (err) { toast(err.message, 'error'); });
+      }
+
+      document.getElementById('pm-close').addEventListener('click', function () {
+        document.getElementById('post-modal').classList.remove('show');
+      });
+      document.getElementById('post-modal').addEventListener('click', function (e) {
+        if (e.target === this) this.classList.remove('show');
+      });
+
+      // 加载列表
+      function load() {
+        // 我的点赞状态
+        if (API.isLoggedIn()) {
+          API.get('/interactions/me').then(function (items) {
+            myLikes = items.filter(function (i) { return i.type === 'like' && i.targetType === 'post'; }).map(function (i) { return i.targetId; });
+          }).catch(function () {});
+        }
+        API.get('/posts').then(function (list) {
+          renderList(list);
+          // 详情直达：?id=xxx（个人中心帖子链接）
+          var detailId = new URLSearchParams(window.location.search).get('id');
+          if (detailId) openPost(detailId);
+        }).catch(function (err) { toast(err.message, 'error'); });
+      }
+      load();
+    });
+  </script>
+</body>
+</html>

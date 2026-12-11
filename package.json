@@ -1,0 +1,13 @@
+{
+  "name": "tianfu-chengdu",
+  "version": "2.0.0",
+  "description": "天府成都旅游网站 v2 - 含用户系统、社区、管理后台（课程作业）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "multer": "^2.4.0"
+  }
+}

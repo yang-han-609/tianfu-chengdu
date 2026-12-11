@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录 - 天府成都旅游网</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/user.css">
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-box">
+      <h1>天府成都</h1>
+      <div class="auth-sub">欢迎回来，请登录您的账号</div>
+
+      <form id="login-form" novalidate>
+        <div class="auth-field">
+          <label for="account">账号（用户名 / 手机号 / 邮箱）</label>
+          <input type="text" id="account" placeholder="请输入账号" autocomplete="username">
+          <div class="auth-error" id="account-error"></div>
+        </div>
+        <div class="auth-field">
+          <label for="password">密码</label>
+          <input type="password" id="password" placeholder="请输入密码" autocomplete="current-password">
+          <div class="auth-error" id="password-error"></div>
+        </div>
+        <button type="submit" class="auth-submit" id="login-btn">登 录</button>
+      </form>
+
+      <div class="auth-footer">
+        还没有账号？<a href="register.html">立即注册</a>
+        <br><br>
+        <span style="font-size:12px;color:#bbb;">管理员账号：admin / admin123</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var form = document.getElementById('login-form');
+      var btn = document.getElementById('login-btn');
+      var errAccount = document.getElementById('account-error');
+      var errPassword = document.getElementById('password-error');
+
+      // 已登录则直接跳转
+      if (window.API && API.isLoggedIn()) {
+        window.location.href = API.isAdmin() ? 'admin.html' : 'index.html';
+        return;
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var account = document.getElementById('account').value.trim();
+        var password = document.getElementById('password').value;
+        var ok = true;
+        if (!account) { errAccount.textContent = '请输入账号'; ok = false; } else { errAccount.textContent = ''; }
+        if (!password) { errPassword.textContent = '请输入密码'; ok = false; } else { errPassword.textContent = ''; }
+        if (!ok) return;
+
+        btn.disabled = true;
+        btn.textContent = '登录中…';
+        API.post('/auth/login', { account: account, password: password })
+          .then(function (data) {
+            API.saveSession(data.token, data.user);
+            toast('登录成功，欢迎回来！', 'success');
+            setTimeout(function () {
+              var params = new URLSearchParams(window.location.search);
+              var redirect = params.get('redirect');
+              if (API.isAdmin()) window.location.href = 'admin.html';
+              else if (redirect) window.location.href = decodeURIComponent(redirect);
+              else window.location.href = 'index.html';
+            }, 600);
+          })
+          .catch(function (err) {
+            btn.disabled = false;
+            btn.textContent = '登 录';
+            toast(err.message, 'error');
+          });
+      });
+    });
+  </script>
+</body>
+</html>

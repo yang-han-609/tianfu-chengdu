@@ -1,0 +1,336 @@
+.scenic-page {
+  padding-top: 136px;
+  min-height: 100vh;
+  background: var(--color-rice);
+}
+
+.scenic-page .page-header {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.scenic-page .page-header h1 {
+  font-family: var(--font-serif);
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--color-bamboo);
+  margin-bottom: 12px;
+}
+
+.scenic-page .page-header p {
+  font-size: 18px;
+  color: var(--color-ink);
+}
+
+.slide-menu {
+  position: fixed;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 90;
+}
+
+.slide-menu .menu-wrapper {
+  display: flex;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border-radius: 0 12px 12px 0;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: width 0.3s ease;
+  width: 48px;
+}
+
+.slide-menu:hover .menu-wrapper {
+  width: 100px;
+}
+
+.slide-menu .menu-items {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 0;
+}
+
+.slide-menu .menu-items button {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  text-align: left;
+  transition: all 0.2s;
+  color: var(--color-ink-dark);
+  border-right: 3px solid transparent;
+}
+
+.slide-menu .menu-items button:hover {
+  background: rgba(26, 58, 42, 0.05);
+}
+
+.slide-menu .menu-items button.active {
+  background: rgba(26, 58, 42, 0.1);
+  color: var(--color-bamboo);
+  font-weight: 600;
+  border-right-color: var(--color-bamboo);
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+}
+
+.filter-bar button {
+  padding: 10px 24px;
+  background: var(--color-white);
+  border: none;
+  border-radius: 25px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.filter-bar button.active {
+  background: var(--color-bamboo);
+  color: var(--color-white);
+  box-shadow: 0 4px 15px rgba(26, 58, 42, 0.3);
+}
+
+.filter-bar button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.scenic-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  padding: 0 20px 60px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.flip-card-container {
+  perspective: 1000px;
+  height: 380px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 1;
+  transform: translateY(0) translateX(0);
+}
+
+.flip-card-container.filter-hidden {
+  opacity: 0;
+  transform: translateY(20px) translateX(-20px);
+  pointer-events: none;
+}
+
+.flip-card-container.filter-showing {
+  animation: card-slide-in 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes card-slide-in {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) translateX(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) translateX(0);
+  }
+}
+
+.flip-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.7s;
+  transform-style: preserve-3d;
+}
+
+.flip-card-container:hover .flip-card {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.flip-card-front {
+  background: var(--color-white);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.flip-card-front img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+}
+
+.flip-card-front .card-info {
+  padding: 20px;
+}
+
+.flip-card-front .card-info h3 {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-bamboo);
+  margin-bottom: 8px;
+}
+
+.flip-card-front .card-info p {
+  font-size: 13px;
+  color: var(--color-ink);
+  line-height: 1.5;
+  display: -webkit-box;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.flip-card-back {
+  background: linear-gradient(to bottom, var(--color-bamboo), var(--color-bamboo-dark));
+  transform: rotateY(180deg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.flip-card-back h3 {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-gold);
+  margin-bottom: 12px;
+}
+
+.flip-card-back p {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.6;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.flip-card-back .location {
+  font-size: 12px;
+  color: rgba(212, 168, 83, 0.8);
+  margin-top: 12px;
+}
+
+.flip-card-back .hint {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 12px;
+  color: var(--color-gold);
+  border: 1px solid rgba(212, 168, 83, 0.5);
+  border-radius: 12px;
+  padding: 8px;
+}
+
+.image-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(4px);
+}
+
+.image-modal .modal-content {
+  background: var(--color-white);
+  border-radius: 16px;
+  max-width: 800px;
+  width: 100%;
+  overflow: hidden;
+  animation: zoom-in 0.3s ease forwards;
+}
+
+.image-modal .modal-content .close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  background: rgba(0, 0, 0, 0.5);
+  border: none;
+  border-radius: 50%;
+  color: var(--color-white);
+  font-size: 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.image-modal .modal-content .close-btn:hover {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.image-modal .modal-image {
+  position: relative;
+}
+
+.image-modal .modal-image img {
+  width: 100%;
+  aspect-ratio: 16/10;
+  object-fit: cover;
+}
+
+.image-modal .modal-body {
+  padding: 24px;
+}
+
+.image-modal .modal-body h2 {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-bamboo);
+  margin-bottom: 8px;
+}
+
+.image-modal .modal-body .location {
+  font-size: 14px;
+  color: var(--color-ink);
+  margin-bottom: 16px;
+}
+
+.image-modal .modal-body p {
+  font-size: 15px;
+  color: var(--color-ink-dark);
+  line-height: 1.7;
+}
+
+@media (max-width: 768px) {
+  .scenic-page {
+    padding-top: 92px;
+  }
+  
+  .scenic-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .slide-menu {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .scenic-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>天府成都 - 一座来了就不想走的城市</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/user.css">
+</head>
+<body>
+  <div class="scroll-progress"></div>
+  
+  <div class="top-ad">
+    <span>🌼 成都欢迎您 | 2026成都国际马拉松火热报名中</span>
+    <button class="close-btn">&times;</button>
+  </div>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <img src="public/images/logo/logo.png" alt="天府成都" class="logo-icon">
+        <div class="logo-text">天府成都</div>
+      </a>
+      
+      <div class="nav-links">
+        <a href="index.html" class="active">首页</a>
+        <a href="scenic.html">景点</a>
+        <a href="food.html">美食</a>
+        <a href="culture.html">文化</a>
+        <a href="about.html">关于成都</a>
+        <a href="contact.html">联系我们</a>
+      </div>
+      
+      <div class="nav-right">
+        <div class="search-box">
+          <div class="search-wrapper">
+            <input type="text" id="global-search" placeholder="搜索景点、美食或地址...">
+            <button id="global-search-btn">🔍</button>
+          </div>
+        </div>
+        
+        <div class="dropdown">
+          <button class="dropdown-btn">🛒 购物车</button>
+          <div class="dropdown-menu">
+            <div class="empty-cart">
+              <div class="empty-icon">🛒</div>
+              <p>购物车空空如也</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="dropdown">
+          <button class="dropdown-btn">📱 下载</button>
+          <div class="dropdown-menu">
+            <p>扫码下载成都旅游APP</p>
+            <div class="download-qr">
+              <img src="public/images/二维码/二维码.png" alt="下载二维码" />
+            </div>
+          </div>
+        </div>
+        
+        <div id="user-area"></div>
+        
+        <button class="menu-toggle">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="subnavbar">
+    <div class="subnav-container">
+      <div class="subnav-item has-dropdown">
+        <a href="scenic.html" class="subnav-link">
+          <span>🏞️</span> 热门景点
+          <span class="arrow">▼</span>
+        </a>
+        <div class="subnav-dropdown">
+          <div class="grid">
+            <a href="scenic.html">宽窄巷子</a>
+            <a href="scenic.html">锦里</a>
+            <a href="scenic.html">大熊猫基地</a>
+            <a href="scenic.html">武侯祠</a>
+            <a href="scenic.html">杜甫草堂</a>
+            <a href="scenic.html">青城山</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="subnav-item has-dropdown">
+        <a href="food.html" class="subnav-link">
+          <span>🍜</span> 特色美食
+          <span class="arrow">▼</span>
+        </a>
+        <div class="subnav-dropdown">
+          <div class="grid">
+            <a href="food.html">火锅</a>
+            <a href="food.html">川菜</a>
+            <a href="food.html">小吃</a>
+            <a href="food.html">串串香</a>
+            <a href="food.html">龙抄手</a>
+            <a href="food.html">钟水饺</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="subnav-item has-dropdown">
+        <a href="culture.html" class="subnav-link">
+          <span>🎭</span> 文化体验
+          <span class="arrow">▼</span>
+        </a>
+        <div class="subnav-dropdown">
+          <div class="grid">
+            <a href="culture.html">川剧变脸</a>
+            <a href="culture.html">茶文化</a>
+            <a href="culture.html">蜀绣</a>
+            <a href="culture.html">大熊猫文化</a>
+            <a href="culture.html">三国文化</a>
+            <a href="culture.html">道教文化</a>
+          </div>
+        </div>
+      </div>
+
+      <a href="https://www.sohu.com/a/959371916_122553153" class="subnav-item" target="_blank">
+        <span>🚗</span> 旅游攻略
+      </a>
+
+      <a href="https://zhuanlan.zhihu.com/p/370904950" class="subnav-item" target="_blank">
+        <span>🏨</span> 酒店住宿
+      </a>
+    </div>
+  </div>
+
+  <div class="banner-carousel">
+    <div class="banner-item active">
+      <img src="public/images/banner/banner1.jpg" alt="成都城市风光">
+      <div class="banner-overlay"></div>
+      <div class="banner-content">
+        <h1>天府成都</h1>
+        <p>一座来了就不想走的城市</p>
+        <a href="scenic.html" class="btn-primary">探索成都 →</a>
+      </div>
+    </div>
+    
+    <div class="banner-item">
+      <img src="public/images/banner/banner2.jpg" alt="宽窄巷子">
+      <div class="banner-overlay"></div>
+      <div class="banner-content">
+        <h1>宽窄巷子</h1>
+        <p>体验老成都的闲适生活</p>
+        <a href="scenic.html" class="btn-primary">去看看 →</a>
+      </div>
+    </div>
+    
+    <div class="banner-item">
+      <img src="public/images/banner/banner4.jpg" alt="四川火锅">
+      <div class="banner-overlay"></div>
+      <div class="banner-content">
+        <h1>美食天堂</h1>
+        <p>舌尖上的成都美味</p>
+        <a href="food.html" class="btn-primary">品味美食 →</a>
+      </div>
+    </div>
+    
+    <div class="banner-item">
+      <img src="public/images/banner/banner3.jpg" alt="大熊猫">
+      <div class="banner-overlay"></div>
+      <div class="banner-content">
+        <h1>熊猫之乡</h1>
+        <p>近距离接触国宝大熊猫</p>
+        <a href="culture.html" class="btn-primary">体验文化 →</a>
+      </div>
+    </div>
+    
+    <button class="prev-btn">‹</button>
+    <button class="next-btn">›</button>
+    
+    <div class="dots">
+      <button class="active"></button>
+      <button></button>
+      <button></button>
+      <button></button>
+    </div>
+  </div>
+
+  <div id="recommend-bar"></div>
+
+  <div class="stats-counter">
+    <div class="stats-container">
+      <div class="stat-item">
+        <div class="icon">👥</div>
+        <div class="number" data-target="2100">0</div>
+        <div class="label">万常住人口</div>
+      </div>
+      <div class="stat-item">
+        <div class="icon">🏛️</div>
+        <div class="number" data-target="15">0</div>
+        <div class="label">个5A级景区</div>
+      </div>
+      <div class="stat-item">
+        <div class="icon">🍽️</div>
+        <div class="number" data-target="50000">0</div>
+        <div class="label">+家特色餐馆</div>
+      </div>
+      <div class="stat-item">
+        <div class="icon">📸</div>
+        <div class="number" data-target="2.8">0</div>
+        <div class="label">亿年旅游人次</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="featured-cards">
+    <div class="cards-container">
+      <h2 class="section-title">热门景点推荐</h2>
+      <p class="section-subtitle">探索成都最受欢迎的旅游目的地</p>
+      
+      <div class="cards-grid">
+        <div class="featured-card">
+          <div class="card-image">
+            <img src="public/images/scenic/kuanzhaixiangzi jd.jpg" alt="宽窄巷子">
+            <div class="overlay">
+              <h3>宽窄巷子</h3>
+              <p>体验老成都的闲适生活</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="featured-card">
+          <div class="card-image">
+            <img src="public/images/scenic/jinli.jpg" alt="锦里">
+            <div class="overlay">
+              <h3>锦里古街</h3>
+              <p>西蜀第一街的繁华</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="featured-card">
+          <div class="card-image">
+            <img src="public/images/scenic/wuhouci.jpg" alt="武侯祠">
+            <div class="overlay">
+              <h3>武侯祠</h3>
+              <p>三国文化的圣地</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="featured-card">
+          <div class="card-image">
+            <img src="public/images/scenic/qingchenshan.jpg" alt="青城山">
+            <div class="overlay">
+              <h3>青城山</h3>
+              <p>青城天下幽</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="view-more">
+        <a href="scenic.html">查看全部景点 →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="skew-section">
+    <div class="skew-content">
+      <div class="left">
+        <h2>天府之国</h2>
+        <p>成都，这座拥有千年历史的文化名城，正以崭新的姿态迎接世界</p>
+      </div>
+      <div class="right">2026</div>
+    </div>
+  </div>
+
+  <div class="parallax-section" style="background-image: url('public/images/scenic/tianfusquare.jpg')">
+    <div class="parallax-content">
+      <h2>现代化的魅力之都</h2>
+      <p>成都不仅是历史文化名城，更是一座充满活力的现代化大都市。天府国际机场的开通，让成都成为连接世界的重要枢纽。</p>
+      <div class="tags">
+        <span>新一线城市</span>
+        <span>国家中心城市</span>
+        <span>世界美食之都</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="video-card">
+    <div class="video-container">
+      <h2>走进成都</h2>
+      <p>观看成都城市宣传片，感受这座城市的独特魅力</p>
+      <div class="video-wrapper">
+        <!-- 宣传片体积超过 1.5 GB，仓库中不包含视频文件。运行前把视频放到 public/video/ 后，可把下面的 img 换回 video 标签。 -->
+        <img src="public/video/成都宣传片封面.jpg" alt="成都城市宣传片封面" loading="lazy">
+        <p style="text-align:center;color:#666;margin-top:12px;font-size:14px;">
+          宣传片未随仓库提供，请将 <code>成都宣传片.mp4</code> 放入 <code>public/video/</code> 目录后启用播放
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="featured-cards">
+    <div class="cards-container">
+      <h2 class="section-title">特色美食</h2>
+      <p class="section-subtitle">品尝地道的成都味道</p>
+      
+      <div class="cards-grid">
+        <div class="featured-card">
+          <div class="card-image">
+            <img src="public/images/food/hotpot.jpg" alt="四川火锅">
+            <div class="overlay">
+              <h3>四川火锅</h3>
+              <p>麻辣鲜香的极致体验</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="featured-card">
+          <div class="card-image">
+            <img src="public/images/food/chuanchuan.jpg" alt="串串香">
+            <div class="overlay">
+              <h3>串串香</h3>
+              <p>街头巷尾的美味</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="featured-card">
+          <div class="card-image">
+            <img src="public/images/food/mapo.jpg" alt="麻婆豆腐">
+            <div class="overlay">
+              <h3>麻婆豆腐</h3>
+              <p>川菜经典代表</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="featured-card">
+          <div class="card-image">
+            <img src="public/images/food/dandan.jpg" alt="担担面">
+            <div class="overlay">
+              <h3>担担面</h3>
+              <p>川味经典小吃</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="view-more">
+        <a href="food.html">探索更多美食 →</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-section">
+        <h3>关于我们</h3>
+        <p>成都旅游官方网站，为您提供最全面的成都旅游信息，包括景点介绍、美食推荐、文化体验等。</p>
+      </div>
+      
+      <div class="footer-section">
+        <h3>快速链接</h3>
+        <ul>
+          <li><a href="index.html">首页</a></li>
+          <li><a href="scenic.html">景点</a></li>
+          <li><a href="food.html">美食</a></li>
+          <li><a href="culture.html">文化</a></li>
+          <li><a href="about.html">关于成都</a></li>
+          <li><a href="contact.html">联系我们</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h3>联系方式</h3>
+        <ul class="contact-info">
+          <li>📞 400-000-0000</li>
+          <li>📧 service@chengdu.com</li>
+          <li>📍 成都市锦江区春熙路</li>
+          <li>🕐 周一至周日 9:00-18:00</li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h3>关注我们</h3>
+        <div class="social-links">
+          <a href="#" title="微信">💬</a>
+          <a href="#" title="微博">📱</a>
+          <a href="#" title="抖音">🎵</a>
+          <a href="#" title="小红书">📕</a>
+        </div>
+        <p style="margin-top: 16px;">扫码关注官方公众号</p>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      © 2026 天府成都旅游网 版权所有 | 蜀ICP备12345678号
+    </div>
+  </footer>
+
+  <button class="back-to-top">↑</button>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/gesture.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      initCarousel('.banner-carousel');
+      initStatsCounter();
+      initScrollProgress();
+      App.initRecommendBar('#recommend-bar');
+    });
+  </script>
+</body>
+</html>

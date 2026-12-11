@@ -1,0 +1,42 @@
+# 依赖
+node_modules/
+
+# 运行期用户数据（首次运行用 node server/seed.js 重建）
+server/data/users.json
+server/data/posts.json
+server/data/comments.json
+server/data/favorites_likes.json
+server/data/reservations.json
+server/data/announcements.json
+server/data/recommendations.json
+
+# 用户上传内容
+uploads/*
+!uploads/.gitkeep
+!uploads/avatars/
+!uploads/posts/
+uploads/avatars/*
+!uploads/avatars/.gitkeep
+uploads/posts/*
+!uploads/posts/.gitkeep
+
+# 大体积素材（仓库不包含，运行前自行放置）
+public/video/*.mp4
+public/video/*.mov
+public/video/*.webm
+
+# 环境变量与密钥
+.env
+.env.*
+!.env.example
+
+# 日志与系统文件
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 编辑器
+.vscode/
+.idea/

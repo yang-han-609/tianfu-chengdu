@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "name": "陈麻婆豆腐（总店）",
+    "category": "川菜",
+    "address": "成都市青羊区西玉龙街197号",
+    "price": 65,
+    "rating": 4.7,
+    "openTime": "11:00-21:00",
+    "phone": "028-8666 8888",
+    "image": "public/images/food/mapo.jpg",
+    "description": "百年老字号，麻婆豆腐的创始店，麻辣鲜香，豆腐嫩滑，是川菜经典代表。"
+  },
+  {
+    "id": 2,
+    "name": "龙抄手（春熙路总店）",
+    "category": "小吃",
+    "address": "成都市锦江区春熙路南段6-8号",
+    "price": 30,
+    "rating": 4.5,
+    "openTime": "09:00-21:30",
+    "phone": "028-8665 1234",
+    "image": "public/images/food/longchaoshou.jpg",
+    "description": "成都名小吃，皮薄馅嫩的抄手配红油蘸水，一口一个成都味道。"
+  },
+  {
+    "id": 3,
+    "name": "钟水饺（人民公园店）",
+    "category": "小吃",
+    "address": "成都市青羊区祠堂街16号",
+    "price": 25,
+    "rating": 4.4,
+    "openTime": "09:00-20:30",
+    "phone": "028-8625 6666",
+    "image": "public/images/food/zhongshuijiao.jpg",
+    "description": "始于1893年的老牌水饺，皮韧馅香，红油蒜泥味一绝。"
+  },
+  {
+    "id": 4,
+    "name": "夫妻肺片（总店）",
+    "category": "川菜",
+    "address": "成都市锦江区总府路23号",
+    "price": 55,
+    "rating": 4.6,
+    "openTime": "10:00-21:00",
+    "phone": "028-8667 1111",
+    "image": "public/images/food/fuqifeipian.jpg",
+    "description": "川菜凉菜之王，牛杂卤制切片，淋上秘制红油，麻辣醇香。"
+  },
+  {
+    "id": 5,
+    "name": "老成都担担面",
+    "category": "面食",
+    "address": "成都市武侯区玉林西路2号",
+    "price": 20,
+    "rating": 4.3,
+    "openTime": "08:00-21:00",
+    "phone": "028-8515 2222",
+    "image": "public/images/food/dandan.jpg",
+    "description": "成都担担面经典，面条劲道，臊子香浓，麻辣鲜香不腻。"
+  },
+  {
+    "id": 6,
+    "name": "蜀大侠火锅（总府路店）",
+    "category": "火锅",
+    "address": "成都市锦江区总府路8号",
+    "price": 110,
+    "rating": 4.8,
+    "openTime": "11:00-24:00",
+    "phone": "028-8662 9999",
+    "image": "public/images/food/hotpot.jpg",
+    "description": "成都人气火锅，牛油锅底麻辣醇厚，菜品新鲜，排队也要吃。"
+  },
+  {
+    "id": 7,
+    "name": "小龙坎老火锅",
+    "category": "火锅",
+    "address": "成都市成华区建设路26号",
+    "price": 120,
+    "rating": 4.7,
+    "openTime": "11:00-24:00",
+    "phone": "028-8433 7777",
+    "image": "public/images/food/malahuoguo.jpg",
+    "description": "地道川味火锅代表，大红锅底翻滚，麻辣鲜香，越煮越有味。"
+  },
+  {
+    "id": 8,
+    "name": "回锅肉家常菜馆",
+    "category": "家常菜",
+    "address": "成都市金牛区抚琴西路33号",
+    "price": 45,
+    "rating": 4.4,
+    "openTime": "10:30-21:00",
+    "phone": "028-8777 5555",
+    "image": "public/images/food/huiguorou.jpg",
+    "description": "川菜之魂回锅肉，肥而不腻、微辣鲜香，家常味十足。"
+  },
+  {
+    "id": 9,
+    "name": "三大炮小吃铺",
+    "category": "小吃",
+    "address": "成都市武侯区锦里古街内",
+    "price": 18,
+    "rating": 4.3,
+    "openTime": "10:00-21:00",
+    "phone": "028-8506 3333",
+    "image": "public/images/food/sandapao.jpg",
+    "description": "成都特色甜品小吃，糯米团裹黄豆面淋红糖，口感软糯香甜。"
+  },
+  {
+    "id": 10,
+    "name": "冒椒火辣串串香",
+    "category": "串串",
+    "address": "成都市锦江区镋钯街45号",
+    "price": 70,
+    "rating": 4.6,
+    "openTime": "11:00-23:00",
+    "phone": "028-8678 4444",
+    "image": "public/images/food/malachuanchuan.jpg",
+    "description": "成都冷锅串串人气王，串串新鲜入味，蘸碟香辣过瘾。"
+  }
+]
